@@ -2,7 +2,7 @@
 
 - slug：pickleball-beginner-gear
 - 分類：beginner
-- 狀態：寫作中
+- 狀態：查證完成，待站主看預覽
 
 ## 讀者與需求
 
@@ -33,7 +33,7 @@
 | 輕便的衣服比較好動；常打的人需要一個袋子裝裝備；戶外打要有頭部防曬 | https://www.ppatour.com/ppa-blog/pickleball-equipment-what-you-need-to-play/ | 2026-12 |
 | 能側向移動的鞋是必要；多試幾支拍再決定；新手不要想太多；握把布新手到中階大約一個月換一次；球袋方便拿了就走 | https://experiencelife.lifetime.life/article/what-pickleball-equipment-do-i-really-need/ | 2026-12 |
 | 護邊膠帶保護邊緣不刮傷；不是一定要；無護邊的拍子特別建議貼；不能防所有損傷 | https://www.selkirk.com/blogs/selkirk-university/how-to-apply-edge-tape-to-your-pickleball-paddles | 2026-12 |
-| 貼紙膠帶只能貼外緣往內 1.27 公分（0.5 英寸）內 | 規則書 3.D.7 https://pickleballcanada.org/wp-content/uploads/2026/03/2026-Official-Rulebook-EN.pdf | 2026-11 |
+| 貼紙膠帶只能貼外緣往內 1.27 公分（0.5 英寸）內、握把頂端往上 2.54 公分（1 英寸）內 | 規則書 3.D.7 https://pickleballcanada.org/wp-content/uploads/2026/03/2026-Official-Rulebook-EN.pdf | 2026-11 |
 | 鞋底不能在場地留下痕跡或造成損壞（賽事規定） | 規則書 18.B.2 | 2026-11 |
 | 避免穿跟球顏色很接近的衣服 | 規則書 Section 1、18.B.3 | 2026-11 |
 | 慢跑鞋為往前跑設計、側向移動容易扭到；網球鞋可以 | Pickleball Central〈Importance of Proper Pickleball Shoes〉（沿用 shoes 選題卡） | 2026-11 |
@@ -42,6 +42,8 @@
 | 眼睛受傷多半是被球打到；沒有強制戴護目鏡 | JAMA Ophthalmology 2025，經 AMA 報導（沿用 injuries 選題卡） | 2026-11 |
 | 第一支拍子 16 mm 左右 | how-to-choose-paddle 選題卡（廠商規格） | 2026-11 |
 | 可以加配重膠帶（鉛片）、貼護邊膠帶 | 規則書 3.D（沿用 paddle-rules 選題卡） | 2026-11 |
+| 公園球場球具自備（青年公園場地頁「球具自備」） | https://vbs.sports.taipei/venues/?K=119（沿用 where-to-play-taipei 選題卡） | 2026-11 |
+| 有些場地球網要自己帶，第一次去先問 | where-to-play-taiwan、where-to-play-taipei（站內一致） | 2026-11 |
 | 臺北市網球中心、臺中北區國民運動中心、高雄前金運動中心可以租拍 | 沿用 where-to-buy-paddle 選題卡三個官網網址 | 2026-11 |
 
 ## 刻意不寫
@@ -75,7 +77,9 @@
 
 ## 查證
 
-- 
+- 2026-12-01 獨立查證（subagent，WebFetch 讀 Life Time、pickleball.com、PPA、Selkirk、規則書 PDF、AMA 眼傷報導；其餘對照站內文章與選題卡）：檢查約 78 句，通過 66、error 2、minor 10。
+- error（主控回 where-to-play-taiwan／taipei 原文確認後改）：(1) FAQ「公共球場都有網」與站內「有些場地要自己帶」矛盾，改成多數有網、有些要自己帶、先問；(2)「臨打現場通常有球」沒區分公園球場，改成有人揪的臨打通常有球、公園球場拍和球多半自備（青年公園「球具自備」），takeaway 一起改。
+- minor 全修：比賽拍改成先看簡章、USA Pickleball 規則的比賽用核可拍；膠帶範圍補握把上方 2.54 公分與護邊內側；鉛片改「拍框或拍面邊緣」、並陳有些教練認為每支都該貼、標明我們建議；台灣戶外段改成我們建議、補水歸 PPA；毛巾改「有就帶」（pickleball.com 列加分項），description、takeaway、圖一起改；H2 改「戶外打：帽子、多帶水」；握把布補 pickleball.com「第一天就能改善」、手汗多一開始就可以纏；結論表「先不用」補球拍規則、品牌連結；拿掉「幾千元」；場館名統一成臺中市北區、高雄市前金。
 
 ## 追蹤
 
