@@ -141,7 +141,12 @@
 
 ## AI 封面
 
-封面情境圖由 `scripts/covers/generate_scenes.py` 在站主電腦產（prompt 在 `scripts/covers/prompts.json`）。AI 畫的人和手常出錯，所以：
+封面情境圖在站主電腦產，prompt 寫在 `scripts/covers/prompts.json`（slug 的描述＋共用的 `_suffix`）。新文章要在合併前做好封面（站主 2026-11-19）。
+
+- **2026-11-22 起用 Codex CLI 生圖**（站主決定，Gemini 每月額度用完）。開 Remote Control 到 `Desktop\pickleball-tw-extract`，抓 PR 分支，用 prompts.json 的 prompt 請 Codex CLI 產圖，存成 `src/assets/covers/<slug>.webp`，只 commit 這張圖推回 PR 分支，再在文章加 `cover:`、`cover_alt:`。
+- `scripts/covers/generate_scenes.py`（Gemini）留著當備用，Gemini 額度恢復時可用。
+
+AI 畫的人和手常出錯，所以：
 
 1. **只畫靜態構圖**：準備姿勢、站位、器材靜物。不畫擊球瞬間、動態模糊、畫出來的球路線、文字、商標。
 2. **prompt 寫死約束**：每人只拿一支球拍、球是有洞的匹克球、雙手握在同一支拍上、網子和兩隊的位置。

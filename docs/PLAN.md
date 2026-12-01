@@ -20,6 +20,7 @@
 - 網域 pickleball-tw.com 約 NT$35–40/月（已買）。
 - 主機：Vercel Pro（站主已有，2026-11-13 確認），與其他站共用，可商用、上 AdSense 沒問題，新站不增加主機成本。
 - Gemini 萃取：首批 30 支影片估幾十元台幣以內（以實際帳單為準）。
+- 2026-12-01 現況：萃取仍用 Gemini（站主電腦）；寫文、查證用 Claude 訂閱；封面用 Codex CLI（ChatGPT 額度）；GitHub Actions 檢查目前照常跑。
 
 ## 待站主
 1. 在 Vercel 匯入這個 repo（New Project → lenny1007/pickleball-tw），加網域 pickleball-tw.com，照 Vercel 指示設定 DNS。
