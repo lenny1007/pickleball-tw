@@ -40,6 +40,8 @@
 | 握把布薄、纏在外面、要常換；替換握把較厚較耐用 | JustPaddles〈Pickleball Overgrip vs Replacement Grip〉（沿用 paddle-grip 選題卡） | 2026-11 |
 | 補充水分 | AAOS OrthoInfo〈5 Pickleball Injury Prevention Tips〉（沿用 injuries 選題卡） | 2026-11 |
 | 眼睛受傷多半是被球打到；沒有強制戴護目鏡 | JAMA Ophthalmology 2025，經 AMA 報導（沿用 injuries 選題卡） | 2026-11 |
+| 第一支拍子 16 mm 左右 | how-to-choose-paddle 選題卡（廠商規格） | 2026-11 |
+| 可以加配重膠帶（鉛片）、貼護邊膠帶 | 規則書 3.D（沿用 paddle-rules 選題卡） | 2026-11 |
 | 臺北市網球中心、臺中北區國民運動中心、高雄前金運動中心可以租拍 | 沿用 where-to-buy-paddle 選題卡三個官網網址 | 2026-11 |
 
 ## 刻意不寫
