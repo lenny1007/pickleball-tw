@@ -1,0 +1,34 @@
+---
+// 正面看右手臂（手掌朝前、拇指朝外）：手肘外側（拇指那一側）是網球肘痛的位置，內側（小指那一側）另外算。
+import Figure from './Figure.astro';
+---
+<Figure caption="示意圖：從正面看右手臂，手掌朝前。網球肘痛在手肘外側，也就是拇指那一側的骨頭突起附近；痛可能往前臂延伸。手肘內側痛是另一種，研究會分開算。">
+  <svg class="gear-fig elb" viewBox="0 0 400 330" role="img" aria-label="右手臂正面：手肘外側、拇指那一側是網球肘疼痛的位置，可能往前臂延伸；手肘內側另外算">
+    <rect x="10" y="10" width="380" height="310" rx="14" class="elb-card" />
+    <path d="M178 30 C 176 80 172 120 170 150 L 230 150 C 228 120 224 80 222 30 Z" class="elb-arm" />
+    <path d="M170 150 C 166 160 166 176 172 186 L 228 186 C 234 176 234 160 230 150 Z" class="elb-arm" />
+    <path d="M172 186 C 172 220 176 250 180 272 L 222 272 C 226 250 228 220 228 186 Z" class="elb-arm" />
+    <path d="M180 272 C 176 284 176 300 184 308 L 218 308 C 226 300 226 284 222 272 Z" class="elb-arm" />
+    <path d="M180 282 C 170 280 162 272 160 262" class="elb-thumb" />
+    <path d="M172 186 C 170 210 172 230 176 250" class="elb-spread" />
+    <circle cx="166" cy="168" r="20" class="elb-ring" />
+    <circle cx="166" cy="168" r="10" class="ball-dot" />
+    <circle cx="234" cy="168" r="10" class="elb-medial" />
+    <text class="lab dark big" x="148" y="132" text-anchor="end">外側：網球肘</text>
+    <text class="lab" x="148" y="158" text-anchor="end">拇指那一側</text>
+    <text class="lab" x="148" y="226" text-anchor="end">痛可能延伸</text>
+    <text class="lab" x="148" y="248" text-anchor="end">到前臂</text>
+    <text class="lab dark" x="252" y="164">內側</text>
+    <text class="lab" x="252" y="188">研究另外算</text>
+    <text class="lab muted" x="152" y="298" text-anchor="end">拇指</text>
+  </svg>
+</Figure>
+
+<style>
+  .elb-card { fill: var(--paper); stroke: var(--rule); stroke-width: 2; }
+  .elb-arm { fill: var(--card); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+  .elb-thumb { fill: none; stroke: var(--ink); stroke-width: 10; stroke-linecap: round; }
+  .elb-spread { fill: none; stroke: var(--ball); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 2 8; }
+  .elb-ring { fill: none; stroke: var(--ball); stroke-width: 3; opacity: .7; }
+  .elb-medial { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 4 4; }
+</style>
