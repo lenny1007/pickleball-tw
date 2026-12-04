@@ -2,14 +2,14 @@
 
 - slug：pickleball-stacking
 - 分類：technique
-- 狀態：寫作中
+- 狀態：查證中
 
 ## 讀者與需求
 
 - 讀者是誰：打雙打一段時間、開始跟固定搭檔配合，或看比賽發現兩人一開始站同一邊、想知道在幹嘛的球友
 - 他搜這個想解決什麼：stacking 是什麼、合不合法、發球方和接發球方各怎麼站、什麼時候值得換、怎麼不搞錯發球順序
 - 主關鍵字：匹克球 stacking、匹克球 換位
-- 相關說法：（待站主電腦跑搜尋建議）
+- 相關說法（2026-12-04 站主電腦 `output/topics/suggest-stacking-2026-12-04.tsv`）：「匹克球 stacking」只回傳自己，「匹克球 換位」「匹克球 換邊」沒有建議。中文搜尋量很低，照站主 2026-11-20 的選題標準（對學球的人有用）照寫。
 - 站內有沒有已經回答的文章：pickleball-doubles-strategy 在「被針對時怎麼辦」提到換位一行，常見問題答「合法」；pickleball-scoring 有發球順序。這篇寫完整做法，兩篇都加連結過來。
 
 ## 素材
@@ -25,21 +25,38 @@
   - 6.D.2 報分後發球方換發球區，要讓所有人重新站好再重報分。
   - 18.C、16.H（比賽）：起始發球員要戴主辦單位規定的識別。
   - Section 24 與 22.B.3 之後未讀到。
-- 教練影片：（待補，站主電腦整理中）
+- 教練影片：站主電腦 `output/stacking-coach-system/COACH-SYSTEM.md`（2026-12-04）。4 頻道 10 支影片；候選 154 條：verified 115、reference 12、needs_review 27（25 條規則）、rejected 0。引文機檢 91／91 通過，審稿 3 主要 7 次要已修。
+  - 影片：IQ2SS3bDa8E、DQ2_epIfGu4、n1waFhWp-Lo（Better Pickleball：CJ、Tony）；qH-I9P24Dco、vNiU0ju4KD8、9fvrk40mCO4（Third Shot Sports：Mark）；f0Ri0xON8zo、ddGk2EcC4M4、Qh4t0iTwSgE（Tony Roig Pickleball，字幕講者沒報名字）；DENOz8Of2-Y（GetReal Pickleball，講者不明）。
+  - 用到的段落：(a) 1–19、(b) 發球方站太遠、unwind 壓力、robo stacker、暗號兩條、(c) 1–18、(d) 1、(e) 術語。
 
 ## 來源表
 
 | 數字或說法（照文章原樣） | 一手來源（網址、規則條號、影片＋時間點） | 查證年月 |
 |---|---|---|
-|  |  |  |
+| 除了發球和接發球那一刻，站哪裡都沒有限制，場內場外都可以 | 規則書 5.B.4，https://pickleballcanada.org/wp-content/uploads/2026/03/2026-Official-Rulebook-EN.pdf | 2026-12 |
+| 隊伍分數雙數時起始發球員站右邊，單數站左邊 | 規則書 5.B.3 | 2026-12 |
+| 發球前可以問對手誰發、誰接、位置對不對 | 規則書 5.C | 2026-12 |
+| 這一球還在打時停下來指出，指對重打、指錯算停球的人失誤 | 規則書 5.C.1.a、5.C.1.b | 2026-12 |
+| 不該接的人接了發球算失誤，要在下一次發球前提出 | 規則書 5.C.1.c | 2026-12 |
+| 這一球打完才發現站錯，結果照算 | 規則書 5.C.2 | 2026-12 |
+| 比賽中起始發球員要戴主辦單位規定的識別 | 規則書 16.H、18.C | 2026-12 |
+| 四題自我檢查，一題答是就先等一下 | DQ2_epIfGu4 02:28–02:55（CJ） | 2026-12 |
+| 10 支影片、四個頻道 | 站主電腦 stacking-coach-system/_INDEX.md | 2026-12 |
 
 ## 刻意不寫
 
--
+- Mark 說「只有發球者必須站特定位置」（qH-I9P24Dco 03:06）：接發員也有規定，驗證員列 needs_review，不寫。
+- three-quarter stack：字幕破碎，推不出定義。
+- ddGk2EcC4M4 職業賽「8 次換位漏接 2 次」：單場數字，不寫成失誤率。
+- 休閒球局該不該換：教練沒講（「先問搭檔」是 get big 不是換位），常見問題那題寫成「我們的建議」。
+- Section 24（沒有裁判的比賽）讀不到，不寫。
 
 ## 大綱
 
-（素材回來後補）
+- 標題：匹克球換位（stacking）：為什麼換、發球方和接發球方怎麼站
+- H2：換位是什麼？合法嗎？／為什麼要換位／先別急著換：四個自我檢查／發球方怎麼換／接發球方怎麼換（暗號、改叫 stay、對手換位時）／只換發球方，或兩邊都換／換位時別站錯人
+- 圖解：StackDiagram serve／return（新）、ForehandMiddle、StepCards（自我檢查）、TwoCards（switch／stay）、ScorePositions；影片卡 4 張
+- 往內連：pickleball-doubles-strategy（常見問題＋延伸閱讀）、pickleball-scoring（延伸閱讀）
 
 ## 查證
 
