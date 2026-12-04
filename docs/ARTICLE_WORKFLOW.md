@@ -38,7 +38,7 @@
 1. **有人搜**：讀者用中文搜得到這個說法。
    - 在站主電腦跑 `python -X utf8 scripts/topics/suggest.py 匹克球 匹克球拍 …`，看 Google 自動完成。
    - 用 Google Trends 比幾個說法的相對熱度，例如「匹克球 規則」對「匹克球 計分」。
-   - 網站有數據以後，看 Search Console 有曝光、但排名在 8 到 30 名，或沒有對應頁面的查詢。
+   - 看 Search Console：跑 `scripts/report/article_report.py`（見 [`MEASUREMENT.md`](MEASUREMENT.md)），「選題線索」列出排名 5 到 30、和落在首頁或主題頁、沒有對應文章的查詢。
 2. **我們有可信的素材**：
    - 規則題要有 USA Pickleball 規則書的條文。
    - 球拍題要有廠商規格。
@@ -217,6 +217,8 @@ npm run shoot -- <slug>                    # 截圖、手機橫向捲動、圖�
 ## 7. 追蹤
 
 在選題卡的「追蹤」段記兩次。
+
+數據和報表怎麼跑見 [`MEASUREMENT.md`](MEASUREMENT.md)；報表的「到期的追蹤」段會列出當週要看的文章。
 
 **第 4 週**看 Search Console 這頁的查詢：
 - 有曝光、但文章沒正面回答的問題，補一段或一個常見問題。
