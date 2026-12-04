@@ -1,0 +1,62 @@
+---
+// 側視（網在左邊）：球從頭上飛過去時。左：面向網倒退步、身體後仰 ✗；右：轉身、面向球的方向往後跑 ✓。
+// 頭上的小三角形是臉的方向。
+import Figure from './Figure.astro';
+const panels = [
+  { x: 0, ok: false, t: '面向網倒退', s: '重心在腳跟，容易往後倒' },
+  { x: 200, ok: true, t: '轉身往後跑', s: '面向球去的方向' },
+];
+---
+<Figure caption="側面示意圖，網在左邊。球從頭上飛過去時，USA Pickleball 網站的安全須知說不要用腳跟往後退，要轉身跑回去；往後跌倒可能傷到頭。">
+  <svg class="gear-fig nbp" viewBox="0 0 400 300" role="img" aria-label="球從頭上飛過：面向網倒退步、重心在腳跟是錯的；轉身面向球的方向往後跑是對的">
+    {panels.map((p) => (
+      <g transform={`translate(${p.x},0)`}>
+        <rect x="10" y="10" width="180" height="210" rx="12" class="nbp-card" />
+        <line x1="22" y1="120" x2="22" y2="206" class="nbp-net" />
+        <line x1="14" y1="206" x2="186" y2="206" class="nbp-floor" />
+        <path d="M40 120 Q 110 -14 182 64" class="nbp-arc" />
+        <circle cx="182" cy="64" r="6" class="ball-dot" />
+        {p.ok ? (
+          <g>
+            <circle cx="100" cy="66" r="14" class="nbp-body" />
+            <path d="M114 62 l9 4 l-9 4 z" class="nbp-face" />
+            <path d="M98 82 L88 146" class="nbp-limb" />
+            <path d="M88 146 L112 172 L124 204 M88 146 L70 176 L56 194" class="nbp-limb" />
+            <path d="M96 96 L120 116 M96 96 L74 120" class="nbp-limb" />
+            <path d="M132 150 h30 m-8 -8 l8 8 l-8 8" class="nbp-move ok" />
+          </g>
+        ) : (
+          <g>
+            <circle cx="112" cy="70" r="14" class="nbp-body" />
+            <path d="M98 66 l-9 4 l9 4 z" class="nbp-face" />
+            <path d="M108 86 L96 150" class="nbp-limb" />
+            <path d="M96 150 L86 204 M96 150 L116 202" class="nbp-limb" />
+            <path d="M104 102 L76 92 M104 102 L84 124" class="nbp-limb" />
+            <path d="M118 194 l14 0" class="nbp-limb thin" />
+            <path d="M132 150 h30 m-8 -8 l8 8 l-8 8" class="nbp-move bad" />
+          </g>
+        )}
+        <g transform="translate(168,32)" class:list={['mk', p.ok ? 'ok' : 'fault']}>
+          <circle r="11" />
+          {p.ok ? <path d="M-5 0 l3.5 4 l6.5 -8" fill="none" /> : <path d="M-4.5 -4.5 l9 9 M4.5 -4.5 l-9 9" fill="none" />}
+        </g>
+        <text class="lab dark big" x="100" y="250" text-anchor="middle">{p.t}</text>
+        <text class="lab" x="100" y="276" text-anchor="middle">{p.s}</text>
+      </g>
+    ))}
+  </svg>
+</Figure>
+
+<style>
+  .nbp-card { fill: var(--paper); stroke: var(--rule); stroke-width: 2; }
+  .nbp-net { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+  .nbp-floor { stroke: var(--rule); stroke-width: 2; }
+  .nbp-arc { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 5; }
+  .nbp-body { fill: var(--ink); }
+  .nbp-face { fill: var(--ink); }
+  .nbp-limb { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .nbp-limb.thin { stroke-width: 5; }
+  .nbp-move { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .nbp-move.ok { stroke: var(--ok); }
+  .nbp-move.bad { stroke: var(--fault); }
+</style>
