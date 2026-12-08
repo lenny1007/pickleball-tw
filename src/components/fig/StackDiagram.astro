@@ -1,0 +1,53 @@
+---
+// 換位（stacking）俯視示意：只畫我方半場，網在右邊（x=220）。
+// 球員面向網（+x），右手邊是圖的下方（y 大），所以下半是「右邊」、上半是「左邊」。
+// mode="serve"：發球員照分數在右邊發球、想打左邊；隊友先站在他旁邊（同在右邊）。發完發球員往左滑。
+// mode="return"：接發員照分數在左邊接、想打右邊；隊友先站在左邊線外、非截擊區旁。接完接發員斜跑到右邊，隊友踏進左邊。
+import Court from './Court.astro';
+import Figure from './Figure.astro';
+import Player from './Player.astro';
+interface Props { mode: 'serve' | 'return' }
+const { mode } = Astro.props;
+const serve = mode === 'serve';
+const caption = serve
+  ? '俯視示意圖，只畫我方半場，網在右邊。「發」照分數該在右邊發球，但他想打左邊；隊友「隊」想打右邊，先站在「發」旁邊。「發」靠近中線發球，發完往左邊滑過去，隊友留在右邊。'
+  : '俯視示意圖，只畫我方半場，網在右邊。「接」照分數該在左邊接發球，但他想打右邊；隊友「隊」想打左邊，先站在左邊線外、非截擊區旁。「接」回球後斜跑到右邊，隊友踏進左邊。';
+const label = serve
+  ? '發球方換位：發球員在右邊靠近中線發球，隊友站在他旁邊；發完球發球員滑到左邊'
+  : '接發球方換位：接發員在左邊接發球，隊友站在左邊線外；接完球接發員斜跑到右邊，隊友踏進左邊';
+---
+<Figure caption={caption}>
+  <Court label={label} x0={-6} x1={24} y0={serve ? -3 : -8} y1={23}>
+    <defs>
+      <marker id={`stk-arrow-${mode}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" class="stk-head" />
+      </marker>
+    </defs>
+    <text class="lab" x="200" y="56" text-anchor="middle">左</text>
+    <text class="lab" x="200" y="156" text-anchor="middle">右</text>
+    {serve ? (
+      <>
+        <path d="M-18 102 Q 0 50 52 50" class="stk-mv" marker-end={`url(#stk-arrow-${mode})`} />
+        <circle cx="70" cy="50" r="13" class="stk-ghost" />
+        <Player x={-30} y={116} label="發" />
+        <Player x={-30} y={166} label="隊" />
+      </>
+    ) : (
+      <>
+        <path d="M-18 72 Q 30 150 106 150" class="stk-mv" marker-end={`url(#stk-arrow-${mode})`} />
+        <path d="M128 -24 L128 30" class="stk-mv" marker-end={`url(#stk-arrow-${mode})`} />
+        <circle cx="124" cy="150" r="13" class="stk-ghost" />
+        <circle cx="128" cy="48" r="13" class="stk-ghost" />
+        <Player x={-30} y={56} label="接" />
+        <Player x={128} y={-40} label="隊" />
+        <text class="lab dark" x="40" y="-40" text-anchor="middle">邊線外</text>
+      </>
+    )}
+  </Court>
+</Figure>
+
+<style>
+  .stk-mv { fill: none; stroke: var(--ball); stroke-width: 4; stroke-dasharray: 9 7; stroke-linecap: round; }
+  .stk-head { fill: var(--ball); }
+  .stk-ghost { fill: none; stroke: var(--on-court); stroke-width: 2.5; stroke-dasharray: 5 4; }
+</style>
