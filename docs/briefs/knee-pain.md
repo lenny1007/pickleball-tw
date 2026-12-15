@@ -2,7 +2,7 @@
 
 - slug：pickleball-knee-pain
 - 分類：beginner
-- 狀態：寫作中
+- 狀態：查證完成，待站主看預覽
 
 ## 讀者與需求
 
@@ -31,10 +31,10 @@
 | 頭幾天不熱敷按摩提重物；護膝晚上拿下；腳墊高；錯位、發麻刺痛去急診 | NHS https://www.nhs.uk/conditions/cartilage-damage/treatment | 2026-12 |
 | 運動是治療關節炎很重要的一環；減重；鞋墊護具 | NHS https://www.nhs.uk/conditions/osteoarthritis/treatment/ | 2026-12 |
 | 前膝痛／跑者膝的症狀、原因、處理、多數不開刀、可能復發、預防 | AAOS https://www.orthoinfo.org/diseases--conditions/patellofemoral-pain-syndrome/ | 2026-12 |
-| 打太猛太久有關節炎的膝蓋會腫 | AAOS 5 Pickleball Injury Prevention Tips（見 injuries.md） | 2026-11 |
+| 打太猛太久有關節炎的膝蓋會腫；選匹克球或網球用的鞋 | AAOS https://www.orthoinfo.org/globalassets/pdfs/pickleball-injury-prevention-tips.pdf | 2026-12 |
 | 蹲低膝蓋骨受壓、肌腱炎、大腿前側痛、熱身動作、熱敷冰敷、軟掉或腫要就醫 | HSS https://www.hss.edu/health-library/move-better/pickleball-knee-injuries | 2026-12 |
 | 半月板撕裂居多、內側副韌帶扭傷、前十字韌帶 | Ohio State https://health.osu.edu/health/bone-and-joint/pickleball-injuries | 2026-12 |
-| 2025 年；2017 到 2022 年；509 件；31 件；27 件；9 件 | Herzberg 2025 https://journals.sagepub.com/doi/10.1177/23259671251316997 | 2026-12 |
+| 2025 年；2017 到 2022 年；509 件；31 件；27 件；9 件；1 件 | Herzberg 2025 https://journals.sagepub.com/doi/10.1177/23259671251316997 | 2026-12 |
 
 ## 刻意不寫
 
@@ -54,7 +54,11 @@
 
 ## 查證
 
-（待查證）
+- 2026-12-15 獨立查證（subagent，WebFetch 讀 8 個來源全文）：約 75 句，對得上 62、error 2、minor 11、找不到來源 2；數字全對。
+- error 1：TwoCards 把肌腱炎放在「沒有受傷」；NHS 列在 after an injury（重複跑跳）。主控對照 NHS 原文確認，移到左卡「扭到、撞到或用太多之後痛」。
+- error 2：FAQ 熱敷句接在急性扭傷後面；HSS 原文是關節炎段落的建議。主控重讀 HSS 確認，改成「有退化性關節炎、沒有剛受傷的人」。
+- minor 全修：前膝痛補醫學名稱、「不跑步」改「不常運動」；OSU 改成衛教文敘述並補內側副韌帶；HSS 高風險族群改「年紀較大，尤其關節炎或平衡不好」與風險內容；范德堡改「主要三類」並補膝蓋骨脫位 1 件；takeaway 拆開 NHS 與 AAOS；PickCards 改「減量或先停」；FAQ「還能打嗎」限定前膝痛；不熱敷限定「可能傷到軟骨時」、補不喝酒、急診不要自己開車；刪「痛到沒辦法正常活動」；description 與前言改列 HSS、俄亥俄州立大學醫學中心。
+- 找不到來源：「不要穿慢跑鞋」改成 AAOS 匹克球 PDF 的「選匹克球或網球用的鞋」；AAOS 兩份來源分開寫。
 
 ## 追蹤
 
