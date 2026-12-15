@@ -2,7 +2,7 @@
 
 - slug：pickleball-lob
 - 分類：technique
-- 狀態：寫作中
+- 狀態：查證完成，待站主看預覽
 
 ## 讀者與需求
 
@@ -44,6 +44,12 @@
 - 標題：匹克球挑高球：什麼時候挑、被挑怎麼退、怎麼回
 - H2：挑高球拿來做什麼（TwoCards）／進攻挑什麼時候挑（StepCards）／怎麼挑（表＋影片）／被挑第一步（StepCards＋2 影片）／誰去追（LobChase 新圖）／要不要讓球落地、扣殺（PickCards＋影片）／退到後面（表）／怎麼少被挑（StepCards＋影片）／常見問題（含練習影片）
 - 往內連：pickleball-dink、pickleball-doubles-strategy 延伸閱讀
+
+## 查證
+
+- 2026-12-15 對抗式查證（站主電腦 RC，新 subagent 對 11 支逐字稿與 verified.md；結果在 lob-coach-system/article-verify.md）：error 1、minor 9；VideoEmbed 6 個，5 通過、1 時間點偏差。
+- error：Briones 學院「腳要移動就別挑」只講網前凌空挑，初稿寫成所有進攻挑的通則，和同一位教練「落地後挑要先移動腳步」矛盾。主控對照 COACH-SYSTEM (a) 9、13 確認，takeaway、StepCards、內文三處都限定「網前凌空挑」。
+- minor 全修：「怎麼挑」粗體句標出 Jordan Briones；防守挑卡刪「後場、被擠住」改「接對手的扣殺」；Helle 分工補「出其不意」前提；「其他教練沒談分工」改寫並補 Kyle；Tony Roig 表格列改成一般建議；takeaway 第一步補「短的滑步、深的轉身跑」；Helle 放 drop 照原話；Kyle 影片 07:33 改 08:05；「重心」保留（non-volley-zone 有寫衝力那一條）。另補「11 支、用到 10 支」。
 
 ## 追蹤
 
