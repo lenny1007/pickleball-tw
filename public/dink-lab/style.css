@@ -1,117 +1,167 @@
-/* 廚房線 dink 對決。顏色只用 src/styles/global.css 的 token。 */
+/* 廚房線 dink 對決。顏色只用 src/styles/global.css 的 token（玻璃面板用 color-mix 混出透明度）。 */
 html, body.dl { height: 100%; }
 body.dl {
   margin: 0;
-  display: flex;
-  flex-direction: column;
   overflow: hidden;
-  background: var(--paper);
+  background: var(--ink);
   color: var(--ink);
   font-family: var(--body);
   line-height: 1.6;
-  touch-action: manipulation;
+  touch-action: none;
   -webkit-user-select: none;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 .dl button { font: inherit; cursor: pointer; }
+.dl-stage { position: fixed; inset: 0; }
+.dl-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+.glass {
+  background: color-mix(in srgb, var(--marker-dark) 78%, transparent);
+  color: var(--marker-light);
+  border: 1px solid color-mix(in srgb, var(--marker-light) 22%, transparent);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--marker-dark) 25%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
 
 .dl-hud {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: max(8px, env(safe-area-inset-top)) 12px 8px;
-  border-bottom: 1px solid var(--rule);
+  position: absolute; left: 0; right: 0; top: 0;
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: max(12px, env(safe-area-inset-top)) 12px 0;
+  pointer-events: none;
 }
-.dl-menu-btn {
-  display: inline-grid; place-items: center;
-  width: 40px; height: 40px;
-  border: 1px solid var(--rule); border-radius: 10px;
-  background: var(--card); color: var(--ink);
+.dl-hud > * { pointer-events: auto; }
+.dl-icon {
+  flex: none; display: inline-grid; place-items: center;
+  width: 46px; height: 46px; border-radius: 14px;
 }
-.dl-level { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 8px; }
-.dl-level-no { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.dl-icon .mute { display: none; }
+.dl-icon.off .on { display: none; }
+.dl-icon.off .mute { display: block; }
+.dl-card {
+  flex: 1; min-width: 0; max-width: 520px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 8px 14px; border-radius: 14px; min-height: 46px;
+}
+.dl-level { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.dl-level-no { color: var(--ball); font-size: 12px; font-weight: 700; letter-spacing: .06em; white-space: nowrap; }
 .dl-level-name { font-family: var(--display); font-weight: 400; font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dl-score { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; font-size: 15px; white-space: nowrap; }
-.dl-score .pts { font-family: var(--display); font-size: 20px; }
-.dl-score .lbl { color: var(--muted); font-size: 12px; }
+.dl-score { display: flex; align-items: center; gap: 7px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dl-score .pts { font-family: var(--display); font-size: 22px; line-height: 1; }
+.dl-score .sep { opacity: .6; }
+.dl-score .lbl { opacity: .75; font-size: 12px; }
 .dl-pips { display: inline-flex; gap: 4px; }
-.dl-pip { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--muted); }
-.dl-pip.on { background: var(--ball); border-color: var(--ball-ink); }
+.dl-pip { width: 11px; height: 11px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--marker-light) 55%, transparent); }
+.dl-pip.on { background: var(--ball); border-color: var(--ball); }
 .dl-pip.life { border-color: var(--fault); }
-.dl-pip.life.on { background: var(--fault); border-color: var(--fault); }
+.dl-pip.life.on { background: var(--fault); }
 
-.dl-stage { position: relative; flex: 1; min-height: 0; }
-.dl-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
-.dl-aim-tip {
-  position: absolute; left: 12px; right: 12px; top: 10px; margin: 0;
-  text-align: center; font-size: 14px; color: var(--muted); pointer-events: none;
+.dl-combo {
+  position: absolute; left: 50%; top: calc(max(12px, env(safe-area-inset-top)) + 58px);
+  transform: translateX(-50%); margin: 0;
+  padding: 4px 14px; border-radius: 999px;
+  background: var(--ball); color: var(--ball-ink);
+  font-family: var(--display); font-size: 16px; white-space: nowrap;
+  opacity: 0; transition: opacity .2s; pointer-events: none;
 }
+.dl-combo.show { opacity: 1; }
+.dl-combo.pulse { animation: dl-pop .35s ease-out; }
+@keyframes dl-pop { 0% { transform: translateX(-50%) scale(1.35); } 100% { transform: translateX(-50%) scale(1); } }
+
+.dl-banner {
+  position: absolute; left: 0; right: 0; top: 34%; margin: 0;
+  text-align: center; font-family: var(--display); font-size: clamp(40px, 11vw, 84px);
+  color: var(--marker-light); -webkit-text-stroke: 2px var(--marker-dark); paint-order: stroke fill;
+  text-shadow: 0 6px 22px color-mix(in srgb, var(--marker-dark) 45%, transparent);
+  opacity: 0; transform: scale(.7); transition: opacity .2s, transform .25s cubic-bezier(.2,1.6,.4,1);
+  pointer-events: none;
+}
+.dl-banner.ok { color: var(--ball); }
+.dl-banner.fault { color: var(--marker-light); -webkit-text-stroke-color: var(--fault); }
+.dl-banner.show { opacity: 1; transform: scale(1); }
 
 .dl-msg {
-  flex: none;
-  min-height: 112px;
-  padding: 12px 16px max(12px, env(safe-area-inset-bottom));
-  border-top: 1px solid var(--rule);
-  background: var(--card);
+  position: absolute; left: 50%; bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(640px, calc(100% - 24px));
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px; border-radius: 16px;
 }
-.dl-msg-title { display: block; font-family: var(--display); font-weight: 400; font-size: 18px; line-height: 1.4; }
-.dl-msg-title.ok { color: var(--ok); }
-.dl-msg-title.fault { color: var(--fault); }
-.dl-msg-text { margin: 4px 0 0; font-size: 15px; color: var(--ink); max-width: 40em; }
-.dl-msg-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.dl-msg-copy { flex: 1; min-width: 0; }
+.dl-msg-title { display: block; font-family: var(--display); font-weight: 400; font-size: 17px; line-height: 1.4; }
+.dl-msg-title.ok { color: var(--ball); }
+.dl-msg-title.fault { color: color-mix(in srgb, var(--fault) 55%, var(--marker-light)); }
+.dl-msg-text { margin: 2px 0 0; font-size: 14px; line-height: 1.6; opacity: .9; }
+.dl-msg-text:empty { display: none; }
+.dl-msg-actions { flex: none; display: flex; gap: 8px; }
 .dl-msg-actions:empty { display: none; }
 
 .dl-btn {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 44px; padding: 0 18px;
-  border-radius: 10px; border: 1px solid var(--court);
-  background: var(--court); color: var(--on-court);
-  font-size: 15px; text-decoration: none;
+  min-height: 46px; padding: 0 20px; border-radius: 12px;
+  border: 0; background: var(--ball); color: var(--ball-ink);
+  font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap;
 }
-.dl-btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
+.dl-btn:hover { filter: brightness(1.05); }
+.dl-btn.ghost { background: transparent; color: inherit; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); font-weight: 400; }
+.dl :focus-visible { outline: 3px solid var(--ball); outline-offset: 2px; }
 
 .dl-overlay {
   position: fixed; inset: 0; z-index: 5;
-  display: grid; place-items: center;
-  padding: 16px;
-  background: color-mix(in srgb, var(--ink) 45%, transparent);
+  display: grid; place-items: center; padding: 16px;
+  background: color-mix(in srgb, var(--marker-dark) 40%, transparent);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
 }
 .dl-overlay[hidden] { display: none; }
 .dl-panel {
-  width: min(520px, 100%); max-height: 100%; overflow: auto;
-  padding: 20px; border-radius: 16px;
-  background: var(--card); color: var(--ink);
+  width: min(500px, 100%); max-height: 100%; overflow: auto;
+  padding: 22px; border-radius: 20px;
+  background: color-mix(in srgb, var(--marker-dark) 88%, transparent); color: var(--marker-light);
+  border: 1px solid color-mix(in srgb, var(--marker-light) 18%, transparent);
+  box-shadow: 0 20px 60px color-mix(in srgb, var(--marker-dark) 50%, transparent);
 }
-.dl-panel h1 { font-size: 22px; line-height: 1.35; margin: 0 0 8px; }
+.dl-panel h1 { font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.3; margin: 0 0 10px; }
 .dl-panel p { margin: 0 0 10px; font-size: 15px; }
-.dl-panel .muted { color: var(--muted); font-size: 13px; }
-.dl-panel-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-.dl-levels { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.dl-panel .lead { font-size: 16px; }
+.dl-panel .muted { opacity: .65; font-size: 13px; }
+.dl-panel b, .dl-panel strong { color: var(--ball); font-weight: 700; }
+.dl-panel-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.dl-how { margin: 6px 0 12px; padding-left: 1.3em; font-size: 14px; }
+.dl-how li + li { margin-top: 4px; }
+.dl-levels { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 8px; }
 .dl-levels button {
-  width: 100%; text-align: left;
+  width: 100%; text-align: left; color: inherit;
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px;
-  padding: 12px 14px; border-radius: 12px;
-  border: 1px solid var(--rule); background: var(--paper); color: var(--ink);
+  padding: 11px 14px; border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--marker-light) 18%, transparent);
+  background: color-mix(in srgb, var(--marker-light) 7%, transparent);
 }
-.dl-levels .no { font-family: var(--display); font-size: 20px; color: var(--court); }
+.dl-levels button:hover { background: color-mix(in srgb, var(--marker-light) 14%, transparent); }
+.dl-levels .no { font-family: var(--display); font-size: 22px; color: var(--ball); width: 1.2em; text-align: center; }
 .dl-levels .nm { font-family: var(--display); font-size: 17px; }
-.dl-levels .gl { display: block; color: var(--muted); font-size: 13px; }
-.dl-stars { letter-spacing: 2px; font-size: 18px; white-space: nowrap; }
-.dl-stars .on { color: var(--ball-ink); text-shadow: 0 0 0 var(--ball); }
-.dl-stars .star { display: inline-block; width: 18px; height: 18px; vertical-align: -3px; }
-.dl-stars .star path { fill: none; stroke: var(--muted); stroke-width: 1.5; }
-.dl-stars .star.on path { fill: var(--ball); stroke: var(--ball-ink); }
-.dl-big-stars .star { width: 40px; height: 40px; }
-.dl-big-stars { text-align: center; margin: 6px 0 12px; }
-.dl-rules { margin: 8px 0 0; padding-left: 1.2em; font-size: 14px; }
-.dl-rules li + li { margin-top: 4px; }
-.dl-noscript { padding: 16px; }
+.dl-levels .gl { display: block; opacity: .65; font-size: 13px; }
+.dl-stars { white-space: nowrap; }
+.star { display: inline-block; width: 18px; height: 18px; vertical-align: -3px; }
+.star path { fill: none; stroke: color-mix(in srgb, var(--marker-light) 45%, transparent); stroke-width: 1.5; }
+.star.on path { fill: var(--ball); stroke: var(--ball); }
+.dl-big-stars { text-align: center; margin: 4px 0 10px; }
+.dl-big-stars .star { width: 48px; height: 48px; margin: 0 2px; }
+.dl-final { text-align: center; font-family: var(--display); font-size: 34px !important; margin: 0 0 6px !important; }
+.dl-stats { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; font-size: 15px; }
+.dl-stats li { padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, var(--marker-light) 7%, transparent); }
+.dl-noscript { color: var(--marker-light); padding: 16px; }
 
-@media (prefers-color-scheme: dark) {
-  .dl-stars .star.on path { stroke: var(--ball); }
+@media (max-width: 560px) {
+  .dl-level-no { display: none; }
+  .dl-score .lbl { display: none; }
+  .dl-pip { width: 9px; height: 9px; }
+  .dl-pips + .dl-pips { margin-left: 6px; }
+  .dl-card { padding: 6px 12px; }
+  .dl-msg { flex-wrap: wrap; }
+  .dl-msg-actions { width: 100%; }
+  .dl-msg-actions .dl-btn { flex: 1; }
 }
-@media (max-height: 520px) {
-  .dl-msg { min-height: 0; padding-top: 8px; }
-  .dl-msg-text { font-size: 14px; }
+@media (prefers-reduced-motion: reduce) {
+  .dl-banner, .dl-combo { transition: none; animation: none; }
 }

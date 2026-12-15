@@ -17,22 +17,31 @@ const title = `廚房線 dink 對決｜${SITE_NAME}`;
     <link rel="stylesheet" href="/dink-lab/style.css" />
   </head>
   <body class="dl">
-    <header class="dl-hud">
-      <button type="button" class="dl-menu-btn" data-act="menu" aria-label="選擇關卡">
-        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
-      </button>
-      <div class="dl-level"><span class="dl-level-no"></span><strong class="dl-level-name"></strong></div>
-      <div class="dl-score" aria-live="polite"></div>
-    </header>
     <div class="dl-stage">
-      <canvas aria-label="側面看球場：左邊是你，右邊是對手，中間是球網" role="img"></canvas>
-      <p class="dl-aim-tip" aria-hidden="true"></p>
+      <canvas id="dl-canvas" aria-label="從你身後看出去的匹克球場：對面兩位對手站在廚房線後，中間是球網" role="img"></canvas>
+      <header class="dl-hud">
+        <button type="button" class="dl-icon glass" data-act="menu" aria-label="選擇關卡">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+        </button>
+        <div class="dl-card glass">
+          <div class="dl-level"><span class="dl-level-no"></span><strong class="dl-level-name"></strong></div>
+          <div class="dl-score" aria-live="polite"></div>
+        </div>
+        <button type="button" class="dl-icon glass" data-act="sound" aria-pressed="true" aria-label="關閉音效">
+          <svg class="on" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 5.7 8.5H2.5v7h3.2L11 20zM15 8.5q3 3.5 0 7M18 5q6 7 0 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <svg class="mute" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 5.7 8.5H2.5v7h3.2L11 20zM16 9.5l5 5m-5 0 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </button>
+      </header>
+      <p class="dl-combo" aria-live="polite"></p>
+      <p class="dl-banner" aria-hidden="true"></p>
+      <section class="dl-msg glass" aria-live="polite">
+        <div class="dl-msg-copy">
+          <strong class="dl-msg-title"></strong>
+          <p class="dl-msg-text"></p>
+        </div>
+        <div class="dl-msg-actions"></div>
+      </section>
     </div>
-    <section class="dl-msg" aria-live="polite">
-      <strong class="dl-msg-title"></strong>
-      <p class="dl-msg-text"></p>
-      <div class="dl-msg-actions"></div>
-    </section>
     <div class="dl-overlay" hidden>
       <div class="dl-panel" role="dialog" aria-modal="true" aria-labelledby="dl-panel-title">
         <h1 id="dl-panel-title"></h1>
