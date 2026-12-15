@@ -1,0 +1,33 @@
+---
+// 正面看右腿（膝蓋打直）：膝蓋骨周圍是前膝痛（髕骨股骨疼痛）的位置；膝蓋骨下方到小腿骨之間是 NHS 說的肌腱炎疼痛位置。
+import Figure from './Figure.astro';
+---
+<Figure caption="示意圖：從正面看右腿。膝蓋前面、膝蓋骨周圍的悶痛，常見的是前膝痛（也叫跑者膝）；膝蓋骨下方到小腿骨之間痛，NHS 說常見的是肌腱炎。實際是什麼問題，要給醫師檢查。">
+  <svg class="gear-fig knee" viewBox="0 0 400 340" role="img" aria-label="右腿正面：膝蓋骨周圍是前膝痛的位置；膝蓋骨下方到小腿骨之間是肌腱炎常痛的位置">
+    <rect x="10" y="10" width="380" height="320" rx="14" class="knee-card" />
+    <path d="M196 26 C 194 80 192 120 190 150 L 262 150 C 262 120 262 80 264 26 Z" class="knee-leg" />
+    <path d="M190 150 C 186 166 186 190 192 206 L 262 206 C 268 190 268 166 262 150 Z" class="knee-leg" />
+    <path d="M192 206 C 196 240 200 280 204 312 L 250 312 C 254 280 258 240 262 206 Z" class="knee-leg" />
+    <ellipse cx="226" cy="172" rx="22" ry="26" class="knee-cap" />
+    <circle cx="226" cy="172" r="38" class="knee-ring" />
+    <circle cx="226" cy="172" r="9" class="ball-dot" />
+    <path d="M226 202 L 226 236" class="knee-tendon" />
+    <circle cx="226" cy="222" r="7" class="knee-dot2" />
+    <text class="lab dark big" x="176" y="120" text-anchor="end">膝蓋骨周圍</text>
+    <text class="lab" x="176" y="146" text-anchor="end">前膝痛</text>
+    <text class="lab" x="176" y="168" text-anchor="end">上下樓梯更痛</text>
+    <text class="lab dark big" x="176" y="226" text-anchor="end">膝蓋骨下方</text>
+    <text class="lab" x="176" y="252" text-anchor="end">肌腱炎常痛</text>
+    <text class="lab" x="176" y="274" text-anchor="end">在這一段</text>
+    <text class="lab muted" x="284" y="176">膝蓋骨</text>
+  </svg>
+</Figure>
+
+<style>
+  .knee-card { fill: var(--paper); stroke: var(--rule); stroke-width: 2; }
+  .knee-leg { fill: var(--card); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+  .knee-cap { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+  .knee-ring { fill: none; stroke: var(--ball); stroke-width: 3; opacity: .7; }
+  .knee-tendon { fill: none; stroke: var(--ball); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 2 8; }
+  .knee-dot2 { fill: none; stroke: var(--ball); stroke-width: 3; }
+</style>
