@@ -14,16 +14,36 @@
 
 ## 素材
 
-（進行中：站主電腦教練系統）
+- 教練影片：站主電腦 `pickleball-knowledge-extractor/output/lob-coach-system/COACH-SYSTEM.md`（2026-12-15）。6 頻道 11 支影片；候選 192 條：verified 171、reference 8、needs_review 13（全是規則類）、rejected 0。引文機檢 192／192、171／171、COACH-SYSTEM 170／170；審稿 major 6、minor 19 已修。
+  - j6S0qNCcmEU（Briones Pickleball Academy，講者沒報名字）、PIMxQnnav4w（ThatPickleballGuy，Kyle）、dYr_t4nkBD8 與 Ns9jXbcuOLw（Tony Roig Pickleball，講者沒報名字；後者沒有 verified 條目）、D0IJeMl_jsQ（Better Pickleball，CJ 與 coach Tony）、5lzfoSl0Tv4（Better Pickleball，CJ 與 Helle Sparre）、U7Ft0dKg_H0（Better Pickleball，CJ）、NZicgJEFVm4 與 jYkSHzYI-lU（PrimeTime，Jordan Briones）、LdqeQcNdICc（PrimeTime，Jordan，沒說姓）、NmliErNV-No（Pickleball Kitchen，Barrett）。
+  - 用到的段落：(a) 1–9、11–15、17–18；(b) 倒退跑、繞遠路、正對擊球者、搭檔還在網前、Barrett、Jordan 角度、抽球、wrong way Wanda、挑短；(c) 1–43 多數；(d) 1–3。
+- 規則：沒有用；扣殺時進入非截擊區連到 non-volley-zone。
 
 ## 來源表
 
 | 數字或說法（照文章原樣） | 一手來源（網址、規則條號、影片＋時間點） | 查證年月 |
 |---|---|---|
+| 4.0 組冠軍 | U7Ft0dKg_H0 01:15（CJ） | 2026-12 |
+| 最多兩三步 | D0IJeMl_jsQ 04:06（coach Tony） | 2026-12 |
+| 三分之一對三分之二 | 5lzfoSl0Tv4 05:26（Helle） | 2026-12 |
+| 50 歲以上 | dYr_t4nkBD8 片名 Lob Defense for 50+ Players | 2026-12 |
+| 打到 11 分 | U7Ft0dKg_H0 01:58（CJ） | 2026-12 |
+| 六個頻道、11 支影片 | 站主電腦 lob-coach-system/STATS.md，https://www.youtube.com/watch?v=j6S0qNCcmEU 等 | 2026-12 |
 
 ## 刻意不寫
 
-（進行中）
+- needs_review 13 條（Kyle hook 步法與非截擊區腳誤、球可以落地幾次、判界）：規則類，不用教練說法。
+- 倒退跑「15 步只退 4 呎」：單一示範數字，只寫「退不了多遠」。
+- Kyle 看到有人倒退跑絆倒叫救護車：個案，不寫。
+- Helle 斜對角起跑示範（5lzfoSl0Tv4 06:13）：原話是過去式，畫面可能沒有，不嵌入。
+- Barrett「九成力」、schmink：網前飄高球不是挑高球，不寫。
+- 用字：用字表 overhead／smash 都是「扣殺」，照用字表，不另用「高壓球」。
+
+## 大綱
+
+- 標題：匹克球挑高球：什麼時候挑、被挑怎麼退、怎麼回
+- H2：挑高球拿來做什麼（TwoCards）／進攻挑什麼時候挑（StepCards）／怎麼挑（表＋影片）／被挑第一步（StepCards＋2 影片）／誰去追（LobChase 新圖）／要不要讓球落地、扣殺（PickCards＋影片）／退到後面（表）／怎麼少被挑（StepCards＋影片）／常見問題（含練習影片）
+- 往內連：pickleball-dink、pickleball-doubles-strategy 延伸閱讀
 
 ## 追蹤
 
