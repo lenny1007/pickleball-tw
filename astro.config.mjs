@@ -17,7 +17,8 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !hiddenCards.has(new URL(page).pathname),
+      // 互動練習頁（/dink-lab/）是文章的附屬工具，noindex，也不進 sitemap。
+      filter: (page) => !hiddenCards.has(new URL(page).pathname) && new URL(page).pathname !== '/dink-lab/',
     }),
   ],
 });
