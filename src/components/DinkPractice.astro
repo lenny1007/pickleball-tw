@@ -1,0 +1,118 @@
+---
+// 文章裡的互動練習卡：按下去才用全螢幕 iframe 載入 /dink-lab/（點之前不抓任何遊戲檔）。
+// 玩完一關，遊戲用 postMessage 回傳結果，卡片換成這次的成績。沒有 JS 或用新分頁開時就是普通連結。
+interface Props {
+  level?: 1 | 2 | 3 | 4;
+  title?: string;
+  note?: string;
+}
+const {
+  level = 1,
+  title = '球打多高會被殺？跟電腦對手 dink 看看',
+  note = '站在廚房線上跟兩位對手來回 dink：按住瞄準落點，時機對了放開；球打高會被殺，對手撈高時才輪到你殺球。四個關卡，有音效。',
+} = Astro.props;
+const href = `/dink-lab/?level=${level}`;
+---
+<section class="try-dink" data-level={level} aria-label="dink 互動練習">
+  <div class="try-dink-intro">
+    <p class="try-dink-kicker">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="var(--ball)" stroke="var(--ball-ink)" stroke-opacity=".4"/></svg>
+      互動練習・廚房線 dink 對決
+    </p>
+    <strong>{title}</strong>
+    <p class="try-dink-note" aria-live="polite">{note}</p>
+  </div>
+  <a class="try-dink-start" href={href}>
+    <span>開始練習</span>
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none"><path d="M2 9H16M10 3L16 9 10 15" stroke="currentColor" stroke-width="1.6"/></svg>
+  </a>
+  <dialog aria-label={title}>
+    <form method="dialog">
+      <button>
+        <svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true" fill="none"><path d="M16 9H2M8 3 2 9 8 15" stroke="currentColor" stroke-width="1.6"/></svg>
+        回到文章
+      </button>
+      <span>模擬練習・dink 對決</span>
+    </form>
+  </dialog>
+</section>
+
+<style>
+  .try-dink {
+    scroll-margin-top: 6rem;
+    margin: 2em 0;
+    padding: clamp(16px, 3vw, 22px);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--kitchen);
+    border-radius: 12px;
+    background: var(--card);
+  }
+  .try-dink-intro { flex: 1 1 300px; }
+  .try-dink-kicker { display: flex; align-items: center; gap: 8px; margin: 0 !important; color: var(--muted) !important; font-size: 13px; }
+  .try-dink-intro strong { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(17px, 2.2vw, 19px); line-height: 1.5; margin: 6px 0 4px; }
+  .try-dink-note { margin: 0 !important; font-size: 15px; line-height: 1.75; color: var(--ink); }
+  .try-dink-start, .try-dink button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 46px; padding: 0 18px; border-radius: 10px;
+    background: var(--court); color: var(--on-court);
+    font-size: 15px; text-decoration: none; border: 0; cursor: pointer; font-family: inherit;
+  }
+  .try-dink-start:hover { filter: brightness(1.08); }
+  .try-dink dialog {
+    position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+    margin: 0; padding: 0; border: 0; background: var(--paper);
+  }
+  .try-dink dialog[open] { display: flex; flex-direction: column; }
+  .try-dink form {
+    flex: none; display: flex; align-items: center; justify-content: space-between;
+    padding: env(safe-area-inset-top) 14px 0 0;
+    background: var(--court); color: var(--on-court); font-size: 14px;
+  }
+  .try-dink form button { border-radius: 0; }
+  .try-dink form button:focus-visible { outline-offset: -4px; }
+  .try-dink :global(iframe) { width: 100%; flex: 1; min-height: 0; border: 0; }
+  :global(html:has(.try-dink dialog[open])) { overflow: hidden; }
+  @media (max-width: 560px) { .try-dink-start { flex: 1 0 100%; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.try-dink').forEach((card) => {
+    const start = card.querySelector('a')!;
+    const modal = card.querySelector('dialog')!;
+    const note = card.querySelector<HTMLElement>('.try-dink-note')!;
+    if (!modal.showModal) return;
+    start.setAttribute('aria-haspopup', 'dialog');
+    start.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.title = card.querySelector('strong')!.textContent || 'dink 互動練習';
+      frame.src = start.href;
+      let takeaway = '';
+      function onMessage(e: MessageEvent) {
+        if (e.origin !== location.origin || e.source !== frame.contentWindow) return;
+        const d = e.data;
+        if (d?.type === 'dink-lab:close') { modal.close(); return; }
+        if (d?.type !== 'dink-lab:result' || !Number.isFinite(d.level)) return;
+        const low = Number.isFinite(d.low) ? `，最低一顆到對手面前只有 ${d.low} 公分` : '';
+        takeaway = d.cleared
+          ? `第 ${d.level} 關過關，拿到 ${d.stars} 顆星${low}。往下讀 push dink 怎麼打得穩、什麼時候可以 speed up。`
+          : `第 ${d.level} 關還沒過${low}。記得：比網子低的球輕輕推，高過網子的球才攻擊。`;
+      }
+      modal.addEventListener('close', () => {
+        window.removeEventListener('message', onMessage);
+        frame.remove();
+        if (takeaway) {
+          note.textContent = takeaway;
+          start.querySelector('span')!.textContent = '再玩一次';
+        }
+        start.focus({ preventScroll: true });
+      }, { once: true });
+      window.addEventListener('message', onMessage);
+      modal.showModal();
+      modal.append(frame);
+      frame.focus();
+    });
+  });
+</script>
