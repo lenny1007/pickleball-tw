@@ -1,0 +1,126 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import BannerArt from '../components/diagnosis/BannerArt.astro';
+import Shot from '../components/diagnosis/Shot.astro';
+import Icon from '../components/diagnosis/Icon.astro';
+import Clips from '../components/diagnosis/Clips.astro';
+import { items, refs } from '../data/diagnosis.json';
+import '../styles/diagnosis.css';
+
+const cards = new Map((await getCollection('knowledge')).map(({data}) => [data.id, data]));
+const groups = [...new Set(items.map(item => item.group))];
+function clip(id: string) {
+  const source = cards.get(id);
+  const excerpt = refs[id as keyof typeof refs];
+  if (!source || !excerpt) throw new Error(`找不到球友診斷的影片來源 ${id}`);
+  return { id, ...excerpt, vid: source.source_video_id, channel: source.source_channel, title: source.source_title };
+}
+---
+<Base title="球友診斷，找出下一步怎麼練" description="Dink 常掛網、接發太淺，還是雙打中路球沒人接？選一個匹克球情境，回答兩題，看教練示範和下次上場能試的練習。">
+  <div id="diagnosis">
+    <div class="dx-bar">
+      <a href="/" data-breadcrumb>首頁</a>
+      <button type="button" data-back hidden><Icon name="back" size={18}/><span></span></button>
+      <span data-breadcrumb aria-hidden="true">/</span>
+      <span data-breadcrumb>球友診斷</span>
+      <button type="button" class="dx-action" data-shelf hidden><Icon name="save" size={18}/>我的練習 <span data-count></span></button>
+      <button type="button" class="dx-action" data-save aria-pressed="false" hidden><Icon name="save" size={18}/><span>收藏練習</span></button>
+    </div>
+
+    <section data-view="home">
+      <header class="dx-hero">
+        <BannerArt />
+        <div class="dx-lead">
+          <p class="dx-kicker">球友診斷</p>
+          <h1 tabindex="-1">哪一球讓你<span>最頭痛？</span></h1>
+          <p>選情境、答兩題，看教練怎麼處理這一球。</p>
+        </div>
+      </header>
+      <div class="dx-filters" role="group" aria-label="依球場情境篩選" hidden>
+        {['全部', ...groups].map((name, index) => (
+          <button type="button" data-group={name} aria-pressed={index === 0}>{name}</button>
+        ))}
+      </div>
+      <noscript>
+        <p>啟用 JavaScript 就能回答兩題，或直接選情境閱讀相關技術卡。</p>
+        <ul>{items.map(({label, tips}) => <li><a href={`/knowledge/${tips[0].refs[0]}/`}>{label}</a></li>)}</ul>
+      </noscript>
+      <div class="dx-grid" data-menu hidden>
+        {items.map(({id, group, label, subtitle, qs, routes}) => (
+          <button type="button" class="dx-row" data-case={id} data-category={group}
+            data-questions={JSON.stringify({qs,routes})}>
+            <span class="dx-map"><Shot id={id} /></span>
+            <span class="dx-text"><strong>{label}</strong><span>{subtitle}</span></span>
+            <Icon name="arrow" size={18} />
+          </button>
+        ))}
+      </div>
+      <p class="dx-info">沒看清楚動作也沒關係。兩題都選「不確定」，先從觀察一顆球開始。</p>
+    </section>
+
+    <section data-view="question" hidden class="dx-question">
+      <div class="dx-context">
+        <span data-map></span>
+        <div><p data-zone></p><strong data-name></strong></div>
+      </div>
+      <div class="dx-counter"><span data-number></span><span class="dx-progress" aria-hidden="true"></span></div>
+      <h1 tabindex="-1"></h1>
+      <div class="dx-answers">
+        {[0,1,2].map(index => <button type="button" data-choice={index}><span></span><Icon name="arrow" /></button>)}
+      </div>
+      <p class="dx-info">回想同一顆失分的球，選最接近的情況就好。</p>
+    </section>
+
+    <section data-view="result" hidden>
+      <div data-outcome></div>
+      <div class="dx-next">
+        <button type="button" data-again><Icon name="redo" size={18} />重新回答</button>
+        <button type="button" class="dx-primary" data-home>換個情境<Icon name="arrow" size={18} /></button>
+      </div>
+      <p class="dx-info">練習依教練影片整理，先試一個調整，再看實際球路。點縮圖會在新分頁開啟 YouTube。</p>
+    </section>
+
+    <section data-view="library" hidden>
+      <h1 tabindex="-1">我的練習</h1>
+      <p>收藏只留在這個瀏覽器。上場前，挑一個動作複習。</p>
+      <div class="dx-grid" data-list></div>
+      <div class="dx-empty">
+        <Icon name="save" size={36} />
+        <h2>還沒有收藏的練習</h2>
+        <p>在診斷結果按「收藏練習」，下次就能從這裡找回來。</p>
+        <button type="button" data-home class="dx-primary">選個情境<Icon name="arrow" /></button>
+      </div>
+    </section>
+    <p data-notice role="status"></p>
+
+    {items.map(({id, group, label, tips}) => tips.map((tip, index) => (
+      <template id={`tip-${id}-${index}`} data-title={tip.title}>
+        <header class="dx-advice">
+          <p class="dx-kicker">{index === 3 ? '先觀察一輪' : '今天先練這一件事'}</p>
+          <h1 tabindex="-1">{tip.title}</h1>
+          <p>{tip.why}</p>
+          <div data-recap></div>
+        </header>
+        <div class="dx-columns">
+          <section class="dx-pane dx-sources">
+            <h2>原始教學影片</h2>
+            <Clips clips={tip.refs.map(clip)} />
+          </section>
+          <section class="dx-pane dx-practice">
+            <p>{group} · {label}</p>
+            <h2>{index === 3 ? '怎麼觀察' : '跟著練'}</h2>
+            <ol>{tip.steps.map(step => <li>{step}</li>)}</ol>
+            <div class="dx-check">
+              <h3><Icon name="aim" />{index === 3 ? '觀察重點' : '自我檢查'}</h3>
+              <p>{tip.check}</p>
+            </div>
+          </section>
+        </div>
+      </template>
+    )))}
+  </div>
+</Base>
+<script>
+  import '../scripts/diagnosis';
+</script>

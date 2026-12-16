@@ -1,0 +1,218 @@
+---
+interface Clip {
+  id: string;
+  vid: string;
+  channel: string;
+  title: string;
+  time: string;
+  extra: string[];
+  label: string;
+  quote: string;
+}
+
+interface Props {
+  clips: Clip[];
+}
+
+const { clips } = Astro.props;
+const videos = new Map<string, Clip[]>();
+for (const clip of clips) {
+  const segments = videos.get(clip.vid);
+  if (segments) segments.push(clip);
+  else videos.set(clip.vid, [clip]);
+}
+
+function watchUrl(vid: string, time: string) {
+  const seconds = time.split(':').reduce((sum, part) => sum * 60 + Number(part), 0);
+  return `https://www.youtube.com/watch?v=${encodeURIComponent(vid)}&t=${seconds}s`;
+}
+
+const external = { target: '_blank', rel: 'nofollow noopener noreferrer' };
+---
+
+<ul class="sources" role="list">
+  {[...videos].map(([vid, [first, ...rest]]) => (
+    <li class="source" data-video={vid}>
+      <a class="preview" href={watchUrl(vid, first.time)} data-clip={first.id} {...external}>
+        <span class="thumbnail" aria-hidden="true">
+          <img src={`https://i.ytimg.com/vi/${encodeURIComponent(vid)}/mqdefault.jpg`} width="320" height="180" alt="" loading="lazy" referrerpolicy="no-referrer" />
+          <span class="play"></span>
+          <span class="stamp">{first.time}</span>
+        </span>
+        <span class="caption">
+          <strong>{first.label}</strong>
+          <span class="channel">{first.channel}</span>
+          <span class="watch">從 {first.time} 觀看 <span class="external" aria-hidden="true"></span></span>
+          <span class="sr-only">（在新分頁開啟 YouTube）</span>
+        </span>
+      </a>
+      {[first, ...rest].map((clip, index) => (
+        <>
+          {index > 0 && (
+            <a class="segment" href={watchUrl(vid, clip.time)} data-clip={clip.id} {...external}>
+              <span class="segment-time">{clip.time}</span>
+              <span>{clip.label} <span class="external" aria-hidden="true"></span></span>
+              <span class="sr-only">（在新分頁開啟 YouTube）</span>
+            </a>
+          )}
+          {clip.extra.map((time) => (
+            <a class="segment" href={watchUrl(vid, time)} data-extra={clip.id} {...external}>
+              <span class="segment-time">{time}</span>
+              <span>{clip.label}（補充） <span class="external" aria-hidden="true"></span></span>
+              <span class="sr-only">（在新分頁開啟 YouTube）</span>
+            </a>
+          ))}
+        </>
+      ))}
+      <details>
+        <summary>影片原名與英文字幕節錄</summary>
+        <p class="original" lang="en">{first.title}</p>
+        {[first, ...rest].map((clip) => (
+          <div class="passage">
+            <p><strong>{clip.time} {clip.label}</strong></p>
+            <blockquote lang="en">{clip.quote}</blockquote>
+            <a class="knowledge" href={`/knowledge/${encodeURIComponent(clip.id)}/`}>
+              相關技術卡<span class="sr-only">（{clip.label}）</span>
+            </a>
+          </div>
+        ))}
+      </details>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .sources {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    overflow-wrap: anywhere;
+  }
+  .source + .source {
+    margin-top: 14px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+  }
+  .preview {
+    display: grid;
+    grid-template-columns: min(42%, 190px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(10px, 3%, 16px);
+    border-radius: 8px;
+    text-decoration: none;
+  }
+  .thumbnail {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--court);
+    color: var(--on-court);
+  }
+  .thumbnail img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .thumbnail img[hidden] { display: none; }
+  .play, .stamp {
+    position: absolute;
+    background: color-mix(in srgb, var(--marker-dark) 92%, transparent);
+  }
+  .play {
+    display: grid;
+    place-items: center;
+    width: clamp(32px, 27%, 42px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  .play::after {
+    content: '';
+    width: 12px;
+    height: 14px;
+    margin-left: 2px;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  .stamp {
+    right: 4px;
+    bottom: 4px;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-size: .6875rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .caption {
+    display: grid;
+    gap: 3px;
+    line-height: 1.4;
+  }
+  .caption strong { font-size: 1rem; }
+  .channel, .watch, .segment, details { font-size: .875rem; }
+  .channel, summary { color: var(--muted); }
+  .watch, .segment, .knowledge { text-underline-offset: 3px; }
+  .watch { text-decoration: underline; }
+  .preview:hover .caption strong { text-decoration: underline; text-underline-offset: 3px; }
+  .external {
+    position: relative;
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-left: 2px;
+    vertical-align: 0;
+  }
+  .external::before, .external::after { content: ''; position: absolute; }
+  .external::before {
+    inset: 0 0 auto auto;
+    width: 6px;
+    height: 6px;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+  }
+  .external::after {
+    left: 0;
+    bottom: 0;
+    width: 11px;
+    height: 1px;
+    background: currentColor;
+    transform: rotate(-45deg);
+    transform-origin: left center;
+  }
+  .stamp, .segment-time { font-variant-numeric: tabular-nums; }
+  .segment {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 8px;
+    padding: 4px 0;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+  .segment-time { white-space: nowrap; }
+  details { margin-top: 6px; }
+  summary {
+    width: fit-content;
+    min-height: 44px;
+    padding-block: 10px;
+    cursor: pointer;
+  }
+  .original, .passage p, blockquote { margin: 0; }
+  .original { font-weight: 700; }
+  .passage { margin-top: 10px; }
+  blockquote {
+    padding-left: 8px;
+    border-left: 2px solid var(--rule);
+    color: var(--muted);
+  }
+  .knowledge { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (max-width: 420px) {
+    .caption strong { font-size: .9375rem; }
+    .channel { font-size: .8125rem; }
+    .play { width: 27px; }
+  }
+</style>

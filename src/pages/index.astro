@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import CourtMap from '../components/CourtMap.astro';
+import DiagnosisEntry from '../components/diagnosis/Entry.astro';
 import KnowledgeCard from '../components/KnowledgeCard.astro';
 
 const cards = (await getCollection('knowledge')).slice(0, 3);
@@ -21,6 +22,7 @@ const tries = ['雙彈跳', '計分', '碳纖維球拍', 'dink 小球'];
         <span>大家在找：</span>
         {tries.map((t) => <a href={`/knowledge/?q=${encodeURIComponent(t)}`}>{t}</a>)}
       </p>
+      <DiagnosisEntry />
     </div>
     <CourtMap />
   </section>

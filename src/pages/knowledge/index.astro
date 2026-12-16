@@ -15,6 +15,7 @@ const groups = (Object.keys(ZONES) as ZoneKey[]).map((z) => ({
   <header class="page-head">
     <h1>技術卡</h1>
     <p>依球場區域分類。每張卡附原片時間點，點來源直接看那一段。</p>
+    <a class="diagnosis-link" href="/diagnosis/">不知道先練什麼？試試球友診斷</a>
   </header>
 
   <form class="filter" role="search" onsubmit="return false">
@@ -63,6 +64,7 @@ const groups = (Object.keys(ZONES) as ZoneKey[]).map((z) => ({
 </script>
 
 <style>
+  .diagnosis-link { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
   .filter { margin: 20px 0 8px; max-width: 520px; }
   .filter input { width: 100%; font: inherit; padding: 12px 16px; border: 2px solid var(--ink); border-radius: 999px; background: var(--card); color: var(--ink); }
   .none { color: var(--muted); }
