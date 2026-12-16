@@ -1,0 +1,48 @@
+---
+// 俯視：網在上方，網的另一邊是挑球的對手（左上）。我方兩人在非截擊區線：正對擊球者的人（左）守抽球，斜對角的人（右）負責追挑高球。整理自 Helle Sparre 在 Better Pickleball 影片的分工。
+import Figure from './Figure.astro';
+---
+<Figure caption="示意圖：Better Pickleball 影片裡客座教練 Helle Sparre 的分工。對手從網前出其不意挑高球時，正對擊球者的人留在原地、拍子舉起來防對方直接抽球；離得較遠、身體已經斜向那一邊的斜對角那位去追。她說分工大約是三分之一對三分之二，不是一半一半。">
+  <svg class="gear-fig lch" viewBox="0 0 400 470" role="img" aria-label="誰追挑高球：對手在左上方網前挑高球；我方正對擊球者的左邊那位留在原地防抽球；斜對角的右邊那位往左後方追挑高球">
+    <rect x="40" y="70" width="320" height="330" class="lch-court" />
+    <rect x="40" y="70" width="320" height="84" class="lch-kitchen" />
+    <line x1="200" y1="154" x2="200" y2="400" class="lch-line" />
+    <line x1="40" y1="154" x2="360" y2="154" class="lch-line" />
+    <rect x="40" y="70" width="320" height="330" class="lch-edge" />
+    <line x1="28" y1="70" x2="372" y2="70" class="lch-net" />
+    <text class="lab muted" x="372" y="62" text-anchor="end">網</text>
+    <circle cx="110" cy="40" r="16" class="lch-them" />
+    <text class="lab dark" x="136" y="46">挑球的對手</text>
+    <path d="M110 40 C 70 160 80 260 112 346" class="lch-lob" />
+    <circle cx="112" cy="352" r="9" class="ball-dot" />
+    <text class="lab lch-t" x="128" y="380">挑高球落點</text>
+    <circle cx="110" cy="166" r="18" class="lch-us" />
+    <text class="lch-n" x="110" y="173" text-anchor="middle">A</text>
+    <circle cx="290" cy="166" r="18" class="lch-us chase" />
+    <text class="lch-n" x="290" y="173" text-anchor="middle">B</text>
+    <path d="M292 186 C 296 290 220 344 134 350" class="lch-run" />
+    <path d="M128 350 l14 -8 l1 13 Z" class="lch-head" />
+    <text class="lab big lch-t" x="138" y="214">A：正對擊球者</text>
+    <text class="lab lch-t" x="138" y="238">原地、拍子舉起來</text>
+    <text class="lab lch-t" x="138" y="260">防對方直接抽球</text>
+    <text class="lab big lch-t" x="150" y="298">B：斜對角</text>
+    <text class="lab lch-t" x="150" y="322">去追挑高球</text>
+    <text class="lab muted" x="200" y="440" text-anchor="middle">我方半場，網在上方</text>
+  </svg>
+</Figure>
+
+<style>
+  .lch-court { fill: var(--court); }
+  .lch-kitchen { fill: var(--kitchen); }
+  .lch-line { stroke: var(--line); stroke-width: 2; }
+  .lch-edge { fill: none; stroke: var(--line); stroke-width: 2.5; }
+  .lch-net { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+  .lch-them { fill: none; stroke: var(--ink); stroke-width: 3; }
+  .lch-us { fill: var(--marker-dark); stroke: var(--marker-light); stroke-width: 3; }
+  .lch-us.chase { stroke: var(--ball); stroke-width: 4; }
+  .lch-n { fill: var(--marker-light); font: 18px var(--display); }
+  .lch-lob { fill: none; stroke: var(--ball); stroke-width: 4; stroke-dasharray: 3 9; stroke-linecap: round; }
+  .lch-run { fill: none; stroke: var(--marker-light); stroke-width: 4; stroke-linecap: round; }
+  .lch-head { fill: var(--marker-light); }
+  .gear-fig .lch-t { fill: var(--on-court); stroke: var(--court); stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; }
+</style>
