@@ -1,0 +1,43 @@
+---
+// 側視三列：reset 時拍面角度和球路。拍面垂直地面→掛網；稍微打開→過網後往下落進對方非截擊區；開太多→球被打高。
+// 整理自 Jordan Briones（拍面垂直幾乎一定下網、越開越高）與 Nicole Havlicek（稍微太開會打高，比你以為的更平）。
+import Figure from './Figure.astro';
+const rows = [
+  { y: 0, angle: 0, path: 'M330 85 Q 240 88 156 92', end: [156, 92], head: '拍面垂直地面', sub: '球幾乎都會掛網', bad: true },
+  { y: 165, angle: 22, path: 'M330 85 Q 220 10 104 104', end: [104, 104], head: '稍微打開', sub: '過網後往下落進非截擊區', bad: false },
+  { y: 330, angle: 55, path: 'M330 85 Q 180 -40 40 90', end: [40, 90], head: '開太多', sub: '球被打高', bad: true },
+];
+---
+<Figure caption="側面示意圖，角度和弧線只是示意，不是教練給的數字。Jordan Briones 說拍面垂直地面時球幾乎一定下網，拍面越開球越高；Nicole Havlicek 說拍面多半只要稍微打開，比你以為的更平，開太多會把球打高。">
+  <svg class="gear-fig rsf" viewBox="0 0 400 510" role="img" aria-label="reset 的拍面角度：拍面垂直地面，球幾乎都會掛網；稍微打開，球過網後往下落進對方非截擊區；開太多，球被打高">
+    {rows.map((r) => (
+      <g transform={`translate(0 ${r.y})`}>
+        <g transform="translate(0 32)">
+        <line x1="20" y1="110" x2="390" y2="110" class="rsf-floor" />
+        <rect x="60" y="104" width="96" height="6" class="rsf-k" />
+        <line x1="156" y1="110" x2="156" y2="72" class="rsf-net" />
+        <path d={r.path} class={r.bad ? 'rsf-path bad' : 'rsf-path good'} />
+        <circle cx={r.end[0]} cy={r.end[1]} r="7" class="ball-dot" />
+        <g transform={`rotate(${r.angle} 342 85)`}>
+          <line x1="342" y1="60" x2="342" y2="100" class="rsf-face" />
+          <line x1="342" y1="100" x2="342" y2="118" class="rsf-handle" />
+        </g>
+        </g>
+        <text class="lab dark big" x="390" y="22" text-anchor="end">{r.head}</text>
+        <text class="lab" x="390" y="44" text-anchor="end">{r.sub}</text>
+      </g>
+    ))}
+    <text class="lab muted" x="20" y="504">左邊：網和對方非截擊區　右邊：你的球拍</text>
+  </svg>
+</Figure>
+
+<style>
+  .rsf-floor { stroke: var(--court); stroke-width: 5; }
+  .rsf-k { fill: var(--kitchen); }
+  .rsf-net { stroke: var(--ink); stroke-width: 4; }
+  .rsf-face { stroke: var(--ink); stroke-width: 9; stroke-linecap: round; }
+  .rsf-handle { stroke: var(--muted); stroke-width: 5; stroke-linecap: round; }
+  .rsf-path { fill: none; stroke-width: 3.5; stroke-linecap: round; }
+  .rsf-path.good { stroke: var(--ball); stroke-dasharray: 7 5; }
+  .rsf-path.bad { stroke: var(--fault); stroke-dasharray: 3 6; }
+</style>
