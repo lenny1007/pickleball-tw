@@ -1,53 +1,59 @@
 ---
-// 側視：從底線往網前推進。球在空中時往前走，對手要擊球前一刻 split step 站穩，一段一段走到非截擊區線。
-// 整理自 Coach Jess「Split. Up. Split. Up. Split. In.」與紅燈綠燈的說法。位置只是示意。
+// 俯視：網在上方，我方從底線外往非截擊區線推進。白腳印＝球在空中時往前走；黃腳印＋圈＝對手要擊球前一刻 split step 停住。
+// 整理自 Coach Jess「Split. Up. Split. Up. Split. In.」的說法。位置與步數只是示意。
 import Figure from './Figure.astro';
-const g = 150, net = 40, nvz = 124, base = 330;
-const splits = [
-  { x: 286, n: '1' },
-  { x: 222, n: '2' },
-  { x: 160, n: '3' },
-];
+const stops = [340, 256, 172];
+const walks = [448, 428, 408, 388, 368, 308, 288, 224, 204];
+const foot = (x: number, y: number, r: number) => `translate(${x} ${y}) rotate(${r})`;
 ---
-<Figure caption="側面示意圖，從底線（右）走到網前（左），位置只是示意。Coach Jess 穿過過渡區時一邊走一邊唸「Split. Up. Split. Up. Split. In.」：球在空中時往前走，對手要擊球前一刻做 split step 站穩，聽到擊球聲時剛好落地，看完來球再往前。她說不要趕，目標是平衡地走到網前。">
-  <svg class="gear-fig spp" viewBox="0 0 360 280" role="img" aria-label="從底線走到網前，走一段、停一下：球還在空中時往前走；對手要擊球前一刻停下來 split step 站穩；看清來球再打，打完再走，分三次停、走到非截擊區線">
-    <rect x={net} y={g - 6} width={nvz - net} height="6" class="spp-k" />
-    <line x1="0" y1={g} x2="356" y2={g} class="spp-floor" />
-    <line x1={net} y1={g} x2={net} y2={g - 40} class="spp-net" />
-    <line x1={base} y1={g - 8} x2={base} y2={g + 8} class="spp-tick" />
-    <text class="lab" x={net} y={g + 24} text-anchor="middle">網</text>
-    <text class="lab" x={nvz} y={g + 24} text-anchor="middle">非截擊區線</text>
-    <text class="lab" x={base} y={g + 24} text-anchor="middle">底線</text>
-    {splits.map((s, i) => {
-      const from = (i === 0 ? base : splits[i - 1].x) - 8;
-      return (
-        <g>
-          <path d={`M${from} ${g - 64} L${s.x + 12} ${g - 64}`} class="spp-move" />
-          <path d={`M${s.x + 20} ${g - 70} L${s.x + 12} ${g - 64} L${s.x + 20} ${g - 58}`} class="spp-move" />
-          <text class="lab dark" x={(from + s.x + 12) / 2} y={g - 76} text-anchor="middle">走</text>
-          <path d={`M${s.x - 9} ${g - 2} L${s.x - 3} ${g - 22} M${s.x + 9} ${g - 2} L${s.x + 3} ${g - 22}`} class="spp-feet" />
-          <circle cx={s.x} cy={g - 34} r="14" class="spp-num" />
-          <text class="spp-n" x={s.x} y={g - 29} text-anchor="middle">停</text>
-        </g>
-      );
-    })}
-    <path d={`M${splits[2].x - 8} ${g - 64} L${nvz + 4} ${g - 64}`} class="spp-move" />
-    <path d={`M${nvz + 12} ${g - 70} L${nvz + 4} ${g - 64} L${nvz + 12} ${g - 58}`} class="spp-move" />
-    <text class="lab dark" x={(splits[2].x - 8 + nvz + 4) / 2} y={g - 76} text-anchor="middle">走</text>
-    <text class="lab dark big" x="180" y="34" text-anchor="middle">從底線走到網前：走一段、停一下</text>
-    <text class="lab dark" x="0" y={g + 62}>走：球還在空中，趁這段時間往前</text>
-    <text class="lab dark" x="0" y={g + 88}>停：對手要擊球前一刻，split step 站穩</text>
-    <text class="lab dark" x="0" y={g + 114}>看清來球再打，打完再走，直到非截擊區線</text>
+<Figure caption="俯視示意圖，網在上方，位置和步數只是示意。Coach Jess 穿過過渡區時一邊走一邊唸「Split. Up. Split. Up. Split. In.」：球在空中時往前走，對手要擊球前一刻做 split step 站穩，聽到擊球聲時剛好落地，看完來球再往前。她說不要趕，目標是平衡地走到網前。">
+  <svg class="gear-fig spp" viewBox="0 0 400 530" role="img" aria-label="俯視圖：從底線外往網前推進。白色腳印是球在空中時往前走，黃色腳印加圓圈是對手要擊球前一刻停下來 split step。走、停重複三次，最後停在非截擊區線後面">
+    <rect x="40" y="10" width="320" height="60" class="spp-kitchen" />
+    <rect x="40" y="400" width="320" height="64" class="spp-apron" />
+    <rect x="40" y="70" width="320" height="330" class="spp-court" />
+    <rect x="40" y="70" width="320" height="84" class="spp-kitchen" />
+    <line x1="40" y1="154" x2="360" y2="154" class="spp-line" />
+    <rect x="40" y="70" width="320" height="330" class="spp-edge" />
+    <line x1="28" y1="70" x2="372" y2="70" class="spp-net" />
+    <text class="lab big spp-t" x="200" y="47" text-anchor="middle">對手每擊球一次，你就停一次</text>
+    <text class="lab spp-t" x="352" y="146" text-anchor="end">非截擊區線</text>
+    <text class="lab spp-t" x="352" y="394" text-anchor="end">底線</text>
+
+    {walks.map((y, i) => (
+      <ellipse transform={foot(i % 2 ? 128 : 112, y, i % 2 ? 8 : -8)} rx="6" ry="10" class="spp-walk" />
+    ))}
+    {stops.map((y) => (
+      <g>
+        <circle cx="120" cy={y} r="21" class="spp-ring" />
+        <ellipse transform={foot(108, y, -12)} rx="6" ry="10" class="spp-stop" />
+        <ellipse transform={foot(132, y, 12)} rx="6" ry="10" class="spp-stop" />
+      </g>
+    ))}
+
+    <text class="lab spp-t" x="166" y="434">走：球飛過去</text>
+    <text class="lab big spp-t spp-y" x="166" y="347">停：split step</text>
+    <text class="lab spp-t" x="166" y="304">走：球在空中</text>
+    <text class="lab big spp-t spp-y" x="166" y="263">停：split step</text>
+    <text class="lab spp-t" x="166" y="220">走：再往前</text>
+    <text class="lab big spp-t spp-y" x="166" y="179">停：到線前站好</text>
+
+    <text class="lab dark" x="24" y="494">白腳印：球在空中時往前走</text>
+    <text class="lab dark" x="24" y="520">黃腳印：對手擊球前一刻停下 split</text>
   </svg>
 </Figure>
 
 <style>
-  .spp-floor { stroke: var(--court); stroke-width: 6; }
-  .spp-k { fill: var(--kitchen); }
-  .spp-net { stroke: var(--ink); stroke-width: 4; }
-  .spp-tick { stroke: var(--ink); stroke-width: 2; }
-  .spp-move { fill: none; stroke: var(--ball); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
-  .spp-feet { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
-  .spp-num { fill: var(--marker-dark); stroke: var(--marker-light); stroke-width: 3; }
-  .spp-n { fill: var(--marker-light); font: 15px var(--display); }
+  .spp-court { fill: var(--court); }
+  .spp-kitchen { fill: var(--kitchen); }
+  .spp-apron { fill: var(--apron); }
+  .spp-line { stroke: var(--line); stroke-width: 2; }
+  .spp-edge { fill: none; stroke: var(--line); stroke-width: 2.5; }
+  .spp-net { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+  .spp-walk { fill: var(--marker-light); opacity: .9; }
+  .spp-stop { fill: var(--ball); }
+  .spp-ring { fill: none; stroke: var(--ball); stroke-width: 3; stroke-dasharray: 4 5; }
+  .gear-fig .spp-t { fill: var(--on-court); stroke: var(--court); stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; }
+</style>
+<style>
+  .gear-fig .spp-t.spp-y { fill: var(--ball); stroke: var(--court); }
 </style>
