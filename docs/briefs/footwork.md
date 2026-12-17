@@ -2,7 +2,7 @@
 
 - slug：pickleball-footwork
 - 分類：technique
-- 狀態：寫作中
+- 狀態：查證完成，待站主看預覽
 
 ## 讀者與需求
 
@@ -43,7 +43,9 @@
 
 ## 查證
 
-- 
+- 2026-12-17 對抗式查證（站主電腦 RC，新 subagent 對 13 支逐字稿與 verified.md；結果在 footwork-coach-system/article-verify.md）：查 99 條、通過 83；error 2、minor 14，全部已改。11 個影片時間點、所有數字、講者標示全部通過。
+- error：過渡區「最需要」改成「最值得先開始用」split step；接發球改成「與其先退一步，不如一開始站後面一點」。
+- minor 重點：站寬不算 Ty Woody 的說法；網前回位改標 Jordan Briones；同頻道不同影片改用影片主題區分（不寫年份）；SplitPath 的紅綠燈對應改正；醫師提醒獨立成本站提醒段。
 
 ## 追蹤
 
