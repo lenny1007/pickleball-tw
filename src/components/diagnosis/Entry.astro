@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+---
+<a class="entry" href="/diagnosis/">
+  <span class="mark"><Icon name="aim" size={24} /></span>
+  <span><strong>球友診斷</strong><span class="copy">回答兩題，找到適合你的練習。</span></span>
+  <Icon name="arrow" />
+</a>
+
+<style>
+  .entry {
+    display: flex; gap: 14px; align-items: center; max-width: 520px;
+    text-decoration: none; margin-top: 14px; padding: 14px 18px;
+    background: var(--card); border-radius: 14px; line-height: 1.55;
+  }
+  .entry > :global(svg) { flex: none; margin-left: auto; transition: transform .18s; }
+  .mark { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; color: var(--on-court); background: var(--court); }
+  strong { font: 1.25rem/1.4 var(--display); }
+  .copy { display: block; margin-top: 3px; font-size: .95rem; color: var(--muted); }
+  .entry:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+  .entry:focus-visible { outline-color: var(--ink); }
+  @media (prefers-reduced-motion: no-preference) {
+    .entry:hover > :global(svg) { transform: translateX(4px); }
+  }
+  @media (max-width: 500px) {
+    .entry { gap: 10px; margin-top: 8px; padding: 12px; }
+    .copy { text-wrap: pretty; }
+  }
+</style>

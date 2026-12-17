@@ -1,0 +1,63 @@
+---
+const paths = [
+  {
+    title: '第一次打', detail: '準備與玩法', slug: 'first-time-pickleball',
+    icon: 'M6 7h9q5 0 5 5v23q0-5-5-5H6zM34 7h-9q-5 0-5 5v23q0-5 5-5h9zM10.5 14h4.5m-4.5 5h4.5m10-5h4.5m-4.5 5h4.5',
+  },
+  {
+    title: '查規則', detail: '發球與計分', slug: 'pickleball-rules',
+    icon: 'M14 8H8v27h24V8h-6M14 5h12v6H14zM13 19l2 2 4-5m4 3h4m-14 8 2 2 4-5m4 3h4',
+  },
+  {
+    title: '挑球拍', detail: '材質與手感', slug: 'how-to-choose-paddle',
+    icon: 'M15 24Q6 15 15 8l3-3q4-4 8 0l8 8q4 4 0 8l-4 4q-7 7-15-1zM12 21l-9 9 6 6 9-9M8 26l6 6M18 12l7-7M21 15l7-7',
+  },
+  {
+    title: '找球場', detail: '全台場地整理', slug: 'where-to-play-taiwan',
+    icon: 'M32 16c0 9-12 20-12 20S8 25 8 16a12 12 0 0 1 24 0ZM25 16a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z',
+  },
+];
+---
+<nav aria-label="上場前常用指南">
+  {paths.map(({title, detail, slug, icon}) => (
+    <a href={`/articles/${slug}/`}>
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true" fill="none">
+        <path d={icon} stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      <span><strong>{title}</strong><small>{detail}</small></span>
+      <svg class="next" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l5 5-5 5" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  ))}
+</nav>
+<style>
+  nav { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--rule); padding: 18px 0; }
+  a {
+    display: flex; align-items: center; gap: clamp(10px, 1.2vw, 16px); line-height: 1.5;
+    text-decoration: none; padding: 6px clamp(14px, 2vw, 28px);
+  }
+  @media (min-width: 841px) { a:not(:first-child) { border-left: 1px solid var(--rule); } }
+  svg { color: var(--court); flex: none; }
+  .next { margin-left: auto; color: var(--muted); }
+  strong { font-family: var(--display); font-size: 1.24rem; font-weight: 400; }
+  small { display: block; margin-top: 2px; font-size: .92rem; color: var(--muted); }
+  a:is(:focus-visible,:hover) strong { text-decoration: underline; text-underline-offset: 4px; }
+  @media (prefers-color-scheme: dark) { svg { color: var(--ink); } }
+  @media (max-width: 840px) {
+    nav { grid-template-columns: repeat(2, 1fr); padding: 0; }
+    a { padding: 13px 16px; }
+    a:nth-child(odd) { border-left: 0; padding-left: 0; }
+    a:nth-child(even) { padding-right: 0; border-left: 1px solid var(--rule); }
+    a:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  }
+  @media (max-width: 480px) {
+    a { gap: 9px; }
+    svg { width: 30px; height: 30px; }
+    .next { display: none; }
+    strong { font-size: 1.1rem; }
+    small { font-size: .87rem; }
+  }
+  @media (max-width: 350px) {
+    a { padding-inline: 8px; gap: 6px; }
+    svg { width: 26px; height: 26px; }
+  }
+</style>

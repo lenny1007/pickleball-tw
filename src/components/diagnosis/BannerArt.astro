@@ -1,0 +1,39 @@
+<svg class="art" aria-hidden="true" viewBox="0 0 420 228" fill="none">
+  <g transform="rotate(-18 260 120)">
+    <path d="M125-100h88v500h-88z" fill="var(--kitchen)" opacity=".62" />
+    <path d="M125-100v500m88-500v500m0-253h320" stroke="var(--line)" stroke-width="2.5" opacity=".7" />
+  </g>
+  <path class="flight-path" d="M10 178Q74 175 164 78" stroke="var(--ball)" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round" />
+  <g transform="translate(304 95) rotate(32)">
+    <g fill="var(--marker-dark)">
+      <rect x="-14" y="65" width="28" height="108" rx="5"/>
+      <rect x="-17" y="164" width="34" height="10" rx="3"/>
+    </g>
+    <path d="M-14 90l28 8m-28 6 28 8m-28 6 28 8m-28 6 28 8m-28 6 28 8" stroke="var(--kitchen)" stroke-width="2"/>
+    <path d="M-15 87C-20 50-69 65-69 13v-68Q-69-87-37-87h74Q69-87 69-55v68C69 65 20 50 15 87Z"
+          fill="var(--marker-dark)" stroke="var(--marker-dark)" stroke-width="7"/>
+    <path d="M-14 83C-20 46-65 61-65 10v-68Q-65-85-37-85h74Q65-85 65-58v68C65 61 20 46 14 83Z"
+          stroke="var(--marker-light)" stroke-width="3" />
+    <path d="M-63-33 -14-83H12L-63-7Z" fill="var(--kitchen)"/>
+    <path d="M-63 3 22-83h9L-63 12ZM-14 84h28" stroke="var(--ball)" stroke-width="5" />
+    <g stroke="var(--marker-light)" stroke-width="2" opacity=".32">
+      {Array.from({length: 6}, (_,i) => <path d={`M${i * 8 - 30} 31l50-50`}/>)}
+    </g>
+  </g>
+  <g transform="translate(177 65) rotate(18)">
+    <circle cy="4" r="35" fill="var(--marker-dark)" opacity=".2"/>
+    <circle r="35" fill="var(--ball)"/>
+    <path d="M-27 19A34 34 0 0 0 31-14Q28 25-27 19" fill="var(--ball-ink)" opacity=".13"/>
+    <g fill="var(--ball-ink)" opacity=".82">
+      <circle r="5.7"/>
+      {Array.from({length: 6}, (_,i) => <ellipse cy="-22" rx="5.6" ry="4.2" transform={`rotate(${i*60})`}/>)}
+    </g>
+  </g>
+</svg>
+<style>
+  .art { position: absolute; right: 0; top: 50%; width: 43%; height: auto; transform: translateY(-50%); overflow: visible; pointer-events: none; }
+  @media(max-width: 700px) {
+    .art { width: 53%; right: -4%; }
+    .flight-path { clip-path: inset(0 0 0 22%); }
+  }
+</style>

@@ -1,0 +1,112 @@
+---
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('articles', ({ data }) => !data.draft))
+  .map(({id, data}) => ({id, title: data.title, description: data.description}));
+const topics = [
+  ['雙打計分', 'pickleball-scoring/'],
+  ['廚房區', 'non-volley-zone/'],
+  ['發球規則', 'pickleball-serve/'],
+  ['雙彈跳', 'pickleball-rules/#雙彈跳規則'],
+];
+---
+<form role="search" action="/knowledge/" method="get" data-articles={JSON.stringify(articles)}>
+  <label for="q" class="sr-only">搜尋文章和技術卡</label>
+  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>
+  </svg>
+  <input id="q" name="q" type="search" placeholder="搜尋文章或技術卡" autocomplete="off" aria-controls="matches" />
+  <button type="submit">搜尋</button>
+  <div id="matches" hidden>
+    <span role="status"></span>
+    <ul></ul>
+    <button type="submit">查看全部搜尋結果</button>
+  </div>
+</form>
+<nav class="common" aria-label="常見問題">
+  {topics.map(([name, path]) => <a href={`/articles/${path}`}>{name}</a>)}
+</nav>
+
+<script>
+  import { articleScore } from '../lib/site-search.mjs';
+  const input = document.querySelector<HTMLInputElement>('#q')!;
+  const form = input.form!;
+  const articles: { id: string; title: string; description: string }[] = JSON.parse(form.dataset.articles!);
+  const matches = form.querySelector<HTMLElement>('#matches')!;
+  const list = matches.querySelector('ul')!;
+  const status = matches.querySelector('span')!;
+
+  function suggest() {
+    const query = input.value.trim();
+    matches.hidden = !query;
+    if (!query) return;
+    const ranked = articles.map(article => ({article, score: articleScore(query, article)}))
+      .filter(({score}) => score > 0)
+      .sort((a, b) => b.score - a.score);
+    status.textContent = ranked.length ? '相關文章' : '沒有相符文章，可繼續搜尋技術卡。';
+    list.replaceChildren(...ranked.slice(0, 3).map(({article}) => {
+      const li = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '/articles/' + article.id + '/';
+      link.textContent = article.title;
+      li.append(link);
+      return li;
+    }));
+  }
+  input.addEventListener('input', suggest);
+  input.addEventListener('focus', suggest);
+  input.addEventListener('click', suggest);
+  form.addEventListener('focusout', event => {
+    if (event.relatedTarget && !form.contains(event.relatedTarget as Node)) matches.hidden = true;
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!form.contains(event.target as Node)) matches.hidden = true;
+  });
+  form.addEventListener('keydown', event => {
+    if (event.isComposing || matches.hidden) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      input.focus();
+      matches.hidden = true;
+    }
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    const nodes = [input, ...matches.querySelectorAll<HTMLElement>('a,button')];
+    const i = Math.max(0, nodes.indexOf(document.activeElement as HTMLElement));
+    nodes[(i + (event.key === 'ArrowDown' ? 1 : -1) + nodes.length) % nodes.length].focus();
+  });
+</script>
+<style>
+  form {
+    position: relative; display: flex; align-items: center; gap: 12px; padding: 5px 5px 5px 16px;
+    background: var(--card); border: 1.5px solid var(--muted); border-radius: 14px;
+  }
+  form:focus-within { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
+  svg { color: var(--muted); flex: none; }
+  input { min-width: 0; flex: 1; color: var(--ink); background: none; font: inherit; border: 0; padding: 0; min-height: 44px; }
+  input:focus { outline: none; }
+  input::placeholder { color: var(--muted); opacity: 1; }
+  button {
+    cursor: pointer; border: none; font: inherit; font-weight: 600; min-height: 44px; padding-inline: 22px;
+    background: var(--court); color: var(--on-court); border-radius: 9px;
+  }
+  button:hover { background: var(--marker-dark); }
+  .common { display: flex; flex-wrap: wrap; gap: 0 clamp(10px, 2vw, 22px); font-size: .94rem; margin-top: 4px; }
+  .common a { display: inline-flex; min-height: 44px; align-items: center; text-underline-offset: 5px; text-decoration-color: var(--muted); }
+  .common a:hover { text-decoration-thickness: 2px; }
+  #matches {
+    position: absolute; z-index: 4; inset: calc(100% + 8px) 0 auto; padding: 12px 16px;
+    background: var(--card); border: 1px solid var(--rule); border-radius: 12px;
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--marker-dark) 18%, transparent);
+  }
+  #matches span { font-size: .9rem; color: var(--muted); }
+  ul { margin: 0; padding: 0; list-style: none; }
+  #matches :global(a) { display: block; padding-block: 10px; line-height: 1.5; min-height: 44px; text-decoration: none; border-bottom: 1px solid var(--rule); }
+  #matches :global(a:hover) { text-decoration: underline; text-underline-offset: 4px; }
+  #matches button { width: 100%; margin-top: 10px; }
+  @media(max-width: 500px) {
+    form { gap: 8px; padding-left: 12px; }
+    button { padding-inline: 14px; }
+    .common { justify-content: space-between; }
+  }
+</style>
