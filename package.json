@@ -12,7 +12,7 @@
     "topics:status": "node scripts/topics/status.mjs",
     "shoot": "node scripts/shoot-figures.mjs",
     "og:default": "node scripts/og/make-default.mjs",
-    "test": "node --test scripts/check-article-claims.test.mjs scripts/check-article-sources.test.mjs scripts/check-units.test.mjs scripts/dink-lab.test.mjs scripts/diagnosis.test.mjs",
+    "test": "node --test scripts/check-article-claims.test.mjs scripts/check-article-sources.test.mjs scripts/check-units.test.mjs scripts/dink-lab.test.mjs scripts/diagnosis.test.mjs scripts/site-search.test.mjs",
     "test:claims": "node scripts/check-article-claims.mjs",
     "claims:report": "node scripts/check-article-claims.mjs --report",
     "claims:baseline": "node scripts/check-article-claims.mjs --baseline",

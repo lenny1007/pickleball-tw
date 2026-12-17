@@ -3,15 +3,15 @@ import Icon from './Icon.astro';
 ---
 <a class="entry" href="/diagnosis/">
   <span class="mark"><Icon name="aim" size={24} /></span>
-  <span><strong>球友診斷</strong><span class="copy">回答兩題，找出失分那球怎麼練。</span></span>
+  <span><strong>球友診斷</strong><span class="copy">回答兩題，找到適合你的練習。</span></span>
   <Icon name="arrow" />
 </a>
 
 <style>
   .entry {
     display: flex; gap: 14px; align-items: center; max-width: 520px;
-    text-decoration: none; margin-top: 24px; padding: 16px 0;
-    border-block: 1px solid var(--rule); line-height: 1.55;
+    text-decoration: none; margin-top: 14px; padding: 14px 18px;
+    background: var(--card); border-radius: 14px; line-height: 1.55;
   }
   .entry > :global(svg) { flex: none; margin-left: auto; transition: transform .18s; }
   .mark { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; color: var(--on-court); background: var(--court); }
@@ -23,7 +23,7 @@ import Icon from './Icon.astro';
     .entry:hover > :global(svg) { transform: translateX(4px); }
   }
   @media (max-width: 500px) {
-    .entry { gap: 10px; margin-top: 18px; padding-block: 13px; }
+    .entry { gap: 10px; margin-top: 8px; padding: 12px; }
     .copy { text-wrap: pretty; }
   }
 </style>

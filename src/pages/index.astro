@@ -4,95 +4,200 @@ import Base from '../layouts/Base.astro';
 import CourtMap from '../components/CourtMap.astro';
 import DiagnosisEntry from '../components/diagnosis/Entry.astro';
 import KnowledgeCard from '../components/KnowledgeCard.astro';
+import HomeSearch from '../components/HomeSearch.astro';
+import HomeShortcuts from '../components/HomeShortcuts.astro';
 
-const cards = (await getCollection('knowledge')).slice(0, 3);
-const tries = ['雙彈跳', '計分', '碳纖維球拍', 'dink 小球'];
+const questions = [
+  {
+    question: '雙打報分的三個數字怎麼看？',
+    answer: '依序是發球方分數、接發方分數、發球員序號。傳統計分只有發球方能得分。',
+    more: '看雙打計分範例', path: 'pickleball-scoring/',
+  },
+  {
+    question: '什麼時候可以踩進廚房區？',
+    answer: '隨時可以走進廚房區，也可以在裡面打落地球。要截擊時，兩腳得先退出區線，擊球後也不能因慣性踩進去。',
+    more: '看廚房區踩線圖解', path: 'non-volley-zone/',
+  },
+  {
+    question: '雙彈跳是要讓球彈兩次嗎？',
+    answer: '發球後，接發方先等球落地一次再打。球回到發球方，發球方也要等它落地一次才能打。',
+    more: '看雙彈跳圖解', path: 'pickleball-rules/#雙彈跳規則',
+  },
+  {
+    question: '發球一定要低手嗎？',
+    answer: '截擊式發球要由下往上揮，擊球點不高過腰，拍頭不高過手腕。若讓球自然落下、彈起來再打，這三項限制就不適用。',
+    more: '比較兩種發球方式', path: 'pickleball-serve/',
+  },
+];
+const cities = [
+  ['台北', 'taipei'], ['台中', 'taichung'], ['高雄', 'kaohsiung'],
+];
+const specs = [
+  ['拍面材質', '玻璃纖維', '容易把球送深', '碳纖維', '偏向控制落點'],
+  ['拍面厚度', '薄拍（約 13 mm）', '出球較快', '厚拍（約 16 mm）', '手感較穩'],
+  ['重量', '輕拍', '網前換拍快', '重拍', '底線抽球更有份量'],
+];
+const knowledge = await getCollection('knowledge');
+// 三種不同的練習，讓讀者能從手邊的場地和器材選一種開始。
+const picks = ['sa-ic8xescm8sc-0117', 'ptp-hma6btbjghc-0523', 'bp-2kpmmi7-fnw-0351'];
+const cards = picks.map(id => {
+  const card = knowledge.find(c => c.data.id === id);
+  if (!card) throw new Error(`首頁選用的技術卡不存在：${id}`);
+  return card;
+});
 ---
 <Base>
-  <section class="hero">
-    <div class="hero-text">
-      <h1>一張球場，<br />看懂匹克球</h1>
-      <p class="lede">規則、球拍怎麼挑、網前小球怎麼打。把國內外教學影片整理成一張張看得懂的中文卡片，每張都附原片時間點。</p>
-      <form class="search" role="search" action="/knowledge/" method="get">
-        <label for="q" class="sr-only">搜尋匹克球問題</label>
-        <input id="q" name="q" type="search" placeholder="例如：非截擊區可以踩線嗎" />
-        <button type="submit">搜尋</button>
-      </form>
-      <p class="tries">
-        <span>大家在找：</span>
-        {tries.map((t) => <a href={`/knowledge/?q=${encodeURIComponent(t)}`}>{t}</a>)}
-      </p>
-      <DiagnosisEntry />
+  <div class="home">
+    <section class="hero" aria-labelledby="guide">
+      <div class="intro">
+        <h1 id="guide">匹克球實用指南</h1>
+        <p>查規則、找球場，跟著教練的示範練球。</p>
+        <HomeSearch />
+        <DiagnosisEntry />
+      </div>
+      <div class="routes"><HomeShortcuts /></div>
+      <div class="court"><CourtMap /></div>
+    </section>
+
+    <div class="answers">
+      <section id="rules">
+        <div class="heading">
+          <h2>規則快問快答</h2>
+          <a href="/articles/pickleball-rules/">完整規則</a>
+        </div>
+        {questions.map(({question, answer, more, path}) => (
+          <details>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+            <a href={`/articles/${path}`}>{more}</a>
+          </details>
+        ))}
+      </section>
+
+      <section id="places">
+        <div class="heading">
+          <h2>附近哪裡能打？</h2>
+          <a href="/articles/where-to-play-taiwan/">全台球場</a>
+        </div>
+        <ul class="cities">
+          {cities.map(([name, slug]) => (
+            <li><a href={`/articles/where-to-play-${slug}/`}>{name}匹克球場</a></li>
+          ))}
+          <li><a href="/articles/pickleball-open-play-etiquette/">第一次臨打怎麼排隊？</a></li>
+        </ul>
+      </section>
     </div>
-    <CourtMap />
-  </section>
 
-  <section class="block" id="rules">
-    <h2>新手最常卡住的規則</h2>
-    <p class="sub">第一次上場前看完這幾條，跟陌生球友打臨打就不會一直被糾正。<a href="/articles/pickleball-rules/">完整規則整理</a></p>
-    <ul class="qa">
-      <li><h3>非截擊區（廚房區）是什麼？</h3><p>網子兩側各 <span class="n">2.13 公尺</span>（7 英尺）的區域。站在裡面不能截擊，也就是球沒落地前不能打。</p></li>
-      <li><h3>雙彈跳規則</h3><p>發球後，接發方要等球彈地一次再打，發球方回擊時也要等彈地一次。之後才可以截擊。</p></li>
-      <li><h3>發球一定要低手嗎？</h3><p>一般發球要低手、擊球點在腰部以下，往對角發。另有「落地發球」，可以先讓球落地再打。</p></li>
-      <li><h3>分數怎麼算？</h3><p>一般打到 <span class="n">11</span> 分、領先 2 分獲勝；傳統計分只有發球方能得分，雙打報分會報三個數字。</p></li>
-    </ul>
-  </section>
+    <section class="block" id="paddles">
+      <div class="heading">
+        <h2>第一支球拍怎麼挑？</h2>
+        <a href="/articles/how-to-choose-paddle/">挑拍指南</a>
+      </div>
+      <p>試拍時，先比較這三種手感差異。</p>
+      <dl>
+        {specs.map(([name, a, first, b, second]) => (
+          <div>
+            <dt>{name}</dt>
+            <dd><b>{a}</b>{first}</dd>
+            <dd><b>{b}</b>{second}</dd>
+          </div>
+        ))}
+      </dl>
+      <nav class="related" aria-label="挑拍延伸閱讀">
+        <a href="/articles/paddle-grip/">握把尺寸</a>
+        <a href="/articles/paddle-recommendations/">球拍推薦</a>
+        <a href="/articles/where-to-buy-paddle/">哪裡買球拍</a>
+      </nav>
+    </section>
 
-  <section class="block" id="paddles">
-    <h2>球拍怎麼挑</h2>
-    <p class="sub">先搞懂這三個取捨，再看型號。<a href="/articles/how-to-choose-paddle/">完整挑拍指南</a></p>
-    <div class="specs">
-      <div class="spec"><div class="k">拍面材質</div><div class="side"><b>玻璃纖維</b><span>出球有力、好把球送深，甜區較小</span></div><div class="side"><b>碳纖維</b><span>控球穩、旋轉好，要自己多出力</span></div></div>
-      <div class="spec"><div class="k">拍面厚度</div><div class="side"><b>厚（約 16 mm）</b><span>甜區大、小球好控制</span></div><div class="side"><b>薄（約 13 mm）</b><span>出球快、力量傳得直接</span></div></div>
-      <div class="spec"><div class="k">重量</div><div class="side"><b>輕</b><span>揮得快、網前反應快</span></div><div class="side"><b>重</b><span>穩定、底線抽球有份量</span></div></div>
-    </div>
-  </section>
-
-  <section class="block" id="cards">
-    <h2>從教學影片整理的技術卡</h2>
-    <p class="sub">每張卡只講一件事：做什麼、為什麼、怎麼練，附原片時間點，點下去直接看那一段。</p>
-    {cards.length > 0 ? (
-      <div class="cards">{cards.map((c) => <KnowledgeCard card={c.data} />)}</div>
-    ) : (
-      <p class="empty">第一批技術卡整理中。想先看什麼技術，可以從上面的搜尋框告訴我們你在找什麼。</p>
-    )}
-  </section>
+    <section class="block" id="cards">
+      <div class="heading">
+        <h2>跟著教練練一招</h2>
+        <a href="/knowledge/">全部技術卡</a>
+      </div>
+      <p>點標題看練習步驟，點影片時間直接看教練示範。</p>
+      <div class="cards">
+        {cards.map(card => <KnowledgeCard card={card.data} />)}
+      </div>
+      <nav class="related" aria-label="更多練習">
+        <a href="/articles/pickleball-dink/">Dink 小球</a>
+        <a href="/articles/third-shot-drop/">第三拍放短</a>
+        <a href="/topics/technique/">更多技術教學</a>
+      </nav>
+    </section>
+  </div>
 </Base>
 
 <style>
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 48px; align-items: center; padding-block: 28px 56px; }
-  .hero h1 { font-size: clamp(2.1rem, 5.4vw, 3.6rem); line-height: 1.18; margin: 0 0 18px; }
-  .lede { font-size: 1.1rem; color: var(--muted); max-width: 30em; margin: 0 0 28px; }
-  .search { display: flex; gap: 8px; max-width: 520px; }
-  .search input { flex: 1; min-width: 0; font: inherit; padding: 12px 16px; border: 2px solid var(--ink); border-radius: 999px; background: var(--card); color: var(--ink); }
-  .search button { font: inherit; font-weight: 600; padding: 12px 20px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); cursor: pointer; }
-  .tries { margin: 14px 0 0; font-size: .92rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 14px; }
-  .tries a { color: var(--ink); text-decoration-color: var(--rule); text-underline-offset: 4px; }
-
-  .block { padding-block: 48px; border-top: 1px solid var(--rule); }
-  .block h2 { font-size: 1.75rem; line-height: 1.3; margin: 0 0 6px; }
-  .sub { color: var(--muted); margin: 0 0 28px; max-width: var(--measure); }
-  .empty { color: var(--muted); }
-
-  .qa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin: 0; padding: 0; list-style: none; }
-  .qa li { padding-block: 16px; border-bottom: 1px dashed var(--rule); min-width: 0; }
-  .qa h3 { font-size: 1.05rem; margin: 0 0 4px; font-weight: 600; }
-  .qa p { margin: 0; color: var(--muted); }
-  .qa .n { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
-
-  .specs { border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; background: var(--card); }
-  .spec { display: grid; grid-template-columns: 9em minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding: 18px 20px; border-top: 1px solid var(--rule); }
-  .spec:first-child { border-top: 0; }
-  .spec .k { font-family: var(--display); font-size: 1.1rem; }
-  .spec .side { min-width: 0; }
-  .spec b { display: block; font-weight: 600; }
-  .spec span { color: var(--muted); font-size: .93rem; }
-
-  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-    .qa, .cards, .spec { grid-template-columns: minmax(0, 1fr); }
+  .home { border-top: 1px solid var(--rule); }
+  :global(header.site:has(+ main .home)) { padding-block: 13px; gap: 4px 16px; }
+  :global(header.site:has(+ main .home) a) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; }
+  :global(header.site:has(+ main .home) a:focus-visible) { outline-color: var(--ink); }
+  .home :global(:focus-visible) { outline-color: var(--ink); }
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.07fr); align-items: center;
+    gap: 28px clamp(28px, 5vw, 64px); padding-top: 36px;
+    grid-template-areas: "intro court" "routes routes";
   }
-  @media (max-width: 520px) { .search { flex-direction: column; } }
+  .intro { grid-area: intro; }
+  .routes { grid-area: routes; }
+  .court { grid-area: court; min-width: 0; }
+  h1 { font-size: clamp(2rem, 4.45vw, 3.45rem); line-height: 1.2; letter-spacing: -.02em; margin: 0; }
+  p { color: var(--muted); margin: 0; text-wrap: pretty; }
+  .intro > p { margin: 12px 0 22px; font-size: 1.1rem; }
+  .answers { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(44px, 7vw, 94px); padding-block: 46px; }
+  .block { border-top: 1px solid var(--rule); padding-block: 36px 24px; }
+  .heading { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; margin-bottom: 8px; }
+  h2 { font-size: clamp(1.36rem, 2.7vw, 1.8rem); margin: 0; line-height: 1.35; }
+  .heading a, details a, .related a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 5px; font-size: .96rem; }
+  .heading a { color: var(--muted); }
+  details, .cities li { border-top: 1px solid var(--rule); }
+  details:last-child, .cities { border-bottom: 1px solid var(--rule); }
+  summary, .cities a {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding-block: 14px; min-height: 58px; line-height: 1.55; text-decoration: none; cursor: pointer;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary { list-style: none; font-weight: 600; }
+  summary::after {
+    content: ''; flex: none; width: 16px; height: 16px;
+    background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+                linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+  }
+  details[open] summary::after { background-size: 100% 2px, 0 0; }
+  details[open] { padding-bottom: 8px; }
+  .cities { list-style: none; margin: 0; padding: 0; }
+  .cities a::after { content: ''; width: 8px; height: 8px; margin-right: 5px; border-top: 2px solid; border-right: 2px solid; transform: rotate(45deg); }
+  .cities a:hover, summary:hover { text-decoration: underline; text-underline-offset: 5px; }
+  dl { margin: 20px 0 0; }
+  dl > div {
+    display: grid; grid-template-columns: 1fr 1.7fr 1.7fr; gap: 12px;
+    align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--rule);
+  }
+  dl > div:first-child { border-top: 1px solid var(--rule); }
+  dt { font-family: var(--display); font-size: 1.12rem; }
+  dd { margin: 0; color: var(--muted); }
+  b { color: var(--ink); font-weight: 600; margin-right: 1em; }
+  .related { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 10px; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 20px; }
+  .cards :global(.kc .zone-tag) { background-color: var(--court); }
+  .cards :global(.src a) { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (max-width: 980px) { b { display: block; } }
+  @media (max-width: 840px) {
+    .hero { grid-template-columns: minmax(0,1fr); grid-template-areas: "intro" "routes" "court"; gap: 18px; padding-top: 26px; }
+    .court { width: min(100%, 530px); margin-inline: auto; }
+    .answers, .cards { grid-template-columns: minmax(0, 1fr); }
+    .answers { gap: 28px; padding-block: 20px 30px; }
+    .intro > p { margin: 8px 0 16px; font-size: 1rem; }
+    .block { padding-block: 24px; }
+    .heading { margin-bottom: 6px; }
+  }
+  @media (max-width: 560px) {
+    :global(header.site:has(+ main .home)) { padding-block: 8px; }
+    :global(header.site:has(+ main .home) nav) { gap: 4px; justify-content: space-between; }
+    dl > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
+    dt { grid-column: 1 / -1; }
+    b { margin: 0; font-size: .96rem; }
+    .related { column-gap: 15px; }
+  }
 </style>

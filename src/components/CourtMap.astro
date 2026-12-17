@@ -1,60 +1,95 @@
 ---
-import { ZONES } from '../consts';
-// 首頁的球場俯視圖。球場 20×44 呎、非截擊區離網 7 呎；1 呎 = 8 單位，直式畫（跟手機同方向）。
-// 每個區塊是一個連結，點了到技術卡頁的對應分區。
+const zones = [
+  { id: 'backcourt', label: '後場打法' },
+  { id: 'kitchen', label: '網前小球' },
+  { id: 'serve', label: '發球接發' },
+];
 ---
-<div class="court-wrap">
-  <svg class="court" viewBox="0 0 220 400" role="group" aria-labelledby="court-title">
-    <title id="court-title">匹克球場俯視圖，點區域看對應主題</title>
-    <rect x="0" y="0" width="220" height="400" rx="16" fill="var(--apron)" />
-    <g transform="translate(30,24)">
-      <a href="/knowledge/#backcourt" data-zone="backcourt" aria-label={`${ZONES.backcourt.name}：${ZONES.backcourt.note}`}>
-        <rect class="zone" x="0" y="0" width="160" height="120" fill="var(--court)" />
-      </a>
-      <a href="/knowledge/#kitchen" data-zone="kitchen" aria-label={`${ZONES.kitchen.name}：${ZONES.kitchen.note}`}>
-        <rect class="zone" x="0" y="120" width="160" height="112" fill="var(--kitchen)" />
-      </a>
-      <a href="/knowledge/#serve" data-zone="serve" aria-label={`${ZONES.serve.name}：${ZONES.serve.note}`}>
-        <rect class="zone" x="0" y="232" width="160" height="120" fill="var(--court)" />
-      </a>
-      <g stroke="var(--line)" stroke-width="2.5" fill="none" pointer-events="none">
-        <rect x="0" y="0" width="160" height="352" />
-        <line x1="0" y1="120" x2="160" y2="120" /><line x1="0" y1="232" x2="160" y2="232" />
-        <line x1="80" y1="0" x2="80" y2="120" /><line x1="80" y1="232" x2="80" y2="352" />
+<figure>
+  <nav class="map" aria-label="依球場分區看技術卡">
+    <svg viewBox="0 0 540 320" aria-hidden="true" fill="none">
+      <defs>
+        <pattern id="court-shade" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+          <rect width="14" height="28" fill="var(--marker-dark)" opacity=".045"/>
+        </pattern>
+        <pattern id="net-threads" width="4" height="5" patternUnits="userSpaceOnUse">
+          <path d="M0 0H4V5" stroke="var(--marker-dark)" stroke-width="1.4"/>
+        </pattern>
+      </defs>
+      <rect width="540" height="320" fill="var(--apron)"/>
+      <rect width="540" height="320" fill="url(#court-shade)"/>
+      <!-- 球場橫放，每英尺十個繪圖單位。 -->
+      <rect x="50" y="60" width="440" height="200" fill="var(--court)"/>
+      <rect x="200" y="60" width="140" height="200" fill="var(--kitchen)"/>
+      <path d="M50 60h440v200H50zM50 160h150M340 160h150M200 60v200M340 60v200" stroke="var(--line)" stroke-width="3.2"/>
+      <path d="M270 46l14 12v227l-14-12z" fill="var(--marker-dark)" opacity=".18"/>
+      <path d="M270 45v230" stroke="var(--marker-dark)" stroke-width="5"/>
+      <path d="M270 49v222" stroke="var(--line)" stroke-width="1.5"/>
+      <rect x="272" y="51" width="8" height="218" fill="url(#net-threads)" opacity=".55"/>
+      <g fill="var(--marker-dark)">
+        <circle cx="270" cy="47" r="5"/><circle cx="270" cy="273" r="5"/>
       </g>
-      <line x1="-10" y1="176" x2="170" y2="176" stroke="var(--ink)" stroke-width="4" pointer-events="none" />
-      <g class="labels" pointer-events="none">
-        <text x="80" y="66" text-anchor="middle" font-size="15">打法與戰術</text>
-        <text x="80" y="153" text-anchor="middle" font-size="15">非截擊區・小球</text>
-        <text x="80" y="208" text-anchor="middle" font-size="13">網前不能截擊</text>
-        <text x="80" y="296" text-anchor="middle" font-size="15">發球與計分</text>
+      <path d="M113 104Q265 277 418 112" stroke="var(--ball)" stroke-width="3.5" stroke-dasharray="7 9" stroke-linecap="round" />
+      <circle cx="113" cy="104" r="10" stroke="var(--ball)" stroke-width="2.5"/>
+      <circle cx="113" cy="104" r="4" fill="var(--ball)"/>
+      <g transform="translate(416 111)">
+        <ellipse cx="6" cy="11" rx="23" ry="18" fill="var(--marker-dark)" opacity=".34"/>
+        <g class="ball">
+          <circle r="24" fill="var(--ball)" />
+          <path d="M-21 11a24 24 0 0 0 43-20Q14 25-21 11" fill="var(--ball-ink)" opacity=".15"/>
+          <g fill="var(--ball-ink)" opacity=".73" transform="rotate(17)">
+            <circle r="4" />
+            {Array.from({length: 6}, (_, i) => <ellipse cy="-15" rx="3.8" ry="2.8" transform={`rotate(${60*i})`} />)}
+          </g>
+        </g>
       </g>
-      <circle class="ball" cx="120" cy="330" r="8" fill="var(--ball)" stroke="var(--ball-ink)" stroke-opacity=".3" pointer-events="none" />
-    </g>
-    <text class="dim" x="110" y="392" text-anchor="middle">6.1 × 13.41 公尺，單打雙打同一張場</text>
-  </svg>
-  <p class="zone-note" id="zone-note" aria-live="polite">點球場的區域，直接看那一區的技術卡。</p>
-</div>
-
-<script define:vars={{ notes: Object.fromEntries(Object.entries(ZONES).map(([k, v]) => [k, `${v.name}：${v.note}`])) }}>
-  const note = document.getElementById('zone-note');
-  document.querySelectorAll('.court a[data-zone]').forEach((a) => {
-    const show = () => { note.textContent = notes[a.dataset.zone]; };
-    a.addEventListener('mouseenter', show);
-    a.addEventListener('focus', show);
-  });
-</script>
-
+      <path d="M0 268 92 320H0zM493 0l47 28V0Z" fill="var(--marker-dark)" opacity=".12"/>
+    </svg>
+    {zones.map(({ id, label }) => (
+      <a href={`/knowledge/#${id}`} data-zone={id}>
+        <span>{label}
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 13 13 3M4 3h9v9" />
+          </svg>
+        </span>
+      </a>
+    ))}
+  </nav>
+  <figcaption>
+    <span>點球場分區看技術卡</span>
+    <a href="/articles/pickleball-court-size/">查看場地尺寸</a>
+  </figcaption>
+</figure>
 <style>
-  .court { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
-  .zone { transition: filter .15s; }
-  a:hover .zone, a:focus-visible .zone { filter: brightness(1.12); }
-  a:focus { outline: none; }
-  a:focus-visible .zone { stroke: var(--ball); stroke-width: 4; }
-  .labels text { font-family: var(--display); fill: var(--on-court); stroke: var(--court); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; }
-  .dim { font-family: var(--body); font-size: 11px; fill: var(--ink); opacity: .7; }
-  .ball { animation: drop .9s cubic-bezier(.3, 1.6, .5, 1) .2s both; }
-  @keyframes drop { from { transform: translateY(-40px); opacity: 0; } to { transform: none; opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) { .ball { animation: none; } }
-  .zone-note { min-height: 3.5em; margin: 14px auto 0; max-width: 420px; font-size: .95rem; color: var(--muted); }
+  figure { margin: 0; min-width: 0; }
+  .map { position: relative; isolation: isolate; overflow: hidden; border-radius: 18px; container-type: inline-size; }
+  .map > svg { display: block; width: 100%; height: auto; }
+  .map a {
+    display: flex; justify-content: center; position: absolute; inset: 18.75% auto; width: 27.78%;
+    text-decoration: none; color: var(--marker-dark);
+  }
+  .map a:first-of-type { left: 9.26%; }
+  .map a:last-of-type { right: 9.26%; }
+  .map [data-zone="kitchen"] { left: 37.04%; width: 25.92%; }
+  .map span {
+    position: absolute; top: 75%; transform: translateY(-50%); white-space: nowrap;
+    display: inline-flex; align-items: center; gap: .4em; padding: .62em .85em;
+    border-radius: 999px; background: var(--marker-light); line-height: 1.2;
+    font-weight: 700; font-size: clamp(.82rem, 3.1cqw, 1.04rem);
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--marker-dark) 23%, transparent);
+  }
+  .map [data-zone="kitchen"] span { top: 25%; }
+  .map a:is(:hover,:focus-visible) span { background: var(--ball); color: var(--ball-ink); }
+  .map a:focus-visible { outline: 3px solid var(--ball); outline-offset: -3px; }
+  figcaption {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    color: var(--muted); font-size: .9rem;
+  }
+  figcaption a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+  @container (max-width: 385px) { .map span { gap: 4px; padding-inline: 8px; } }
+  @container (max-width: 330px) { .map span svg { display: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .ball { animation: land .65s cubic-bezier(.3,1.45,.5,1) both; }
+    @keyframes land { from { transform: translateY(-28px); } to { transform: none; } }
+  }
 </style>
