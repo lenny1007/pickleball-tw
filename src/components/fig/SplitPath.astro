@@ -1,0 +1,49 @@
+---
+// 側視：從底線往網前推進。球在空中時往前走，對手要擊球前一刻 split step 站穩，一段一段走到非截擊區線。
+// 整理自 Coach Jess「Split. Up. Split. Up. Split. In.」與紅燈綠燈的說法。位置只是示意。
+import Figure from './Figure.astro';
+const g = 150, net = 40, nvz = 124, base = 330;
+const splits = [
+  { x: 286, n: '1' },
+  { x: 222, n: '2' },
+  { x: 160, n: '3' },
+];
+---
+<Figure caption="側面示意圖，位置只是示意。Coach Jess 穿過過渡區時一邊走一邊唸「Split. Up. Split. Up. Split. In.」：球在空中時往前走（綠燈），對手要擊球前一刻做 split step（分腿墊步），聽到擊球聲時剛好落地站穩（紅燈），看完來球再往前。她說不要趕，目標是平衡地走到網前。">
+  <svg class="gear-fig spp" viewBox="0 0 360 280" role="img" aria-label="從底線往網前推進：球在空中時往前走，對手要擊球前一刻 split step 站穩，分三段走到非截擊區線">
+    <rect x={net} y={g - 6} width={nvz - net} height="6" class="spp-k" />
+    <line x1="0" y1={g} x2="356" y2={g} class="spp-floor" />
+    <line x1={net} y1={g} x2={net} y2={g - 40} class="spp-net" />
+    <line x1={base} y1={g - 8} x2={base} y2={g + 8} class="spp-tick" />
+    <text class="lab" x={net} y={g + 24} text-anchor="middle">網</text>
+    <text class="lab" x={nvz} y={g + 24} text-anchor="middle">非截擊區線</text>
+    <text class="lab" x={base} y={g + 24} text-anchor="middle">底線</text>
+    {splits.map((s, i) => (
+      <g>
+        <path d={`M${(i === 0 ? base : splits[i - 1].x) - 8} ${g - 64} L${s.x + 12} ${g - 64}`} class="spp-move" />
+        <path d={`M${s.x + 20} ${g - 70} L${s.x + 12} ${g - 64} L${s.x + 20} ${g - 58}`} class="spp-move" />
+        <path d={`M${s.x - 9} ${g - 2} L${s.x - 3} ${g - 22} M${s.x + 9} ${g - 2} L${s.x + 3} ${g - 22}`} class="spp-feet" />
+        <circle cx={s.x} cy={g - 34} r="13" class="spp-num" />
+        <text class="spp-n" x={s.x} y={g - 28} text-anchor="middle">{s.n}</text>
+      </g>
+    ))}
+    <path d={`M${splits[2].x - 8} ${g - 64} L${nvz + 4} ${g - 64}`} class="spp-move" />
+    <path d={`M${nvz + 12} ${g - 70} L${nvz + 4} ${g - 64} L${nvz + 12} ${g - 58}`} class="spp-move" />
+    <text class="lab dark big" x="180" y="30" text-anchor="middle">箭頭：球在空中，往前走</text>
+    <text class="lab dark big" x="180" y="56" text-anchor="middle">圓圈：對手要擊球，split 站穩</text>
+    <text class="lab dark" x="0" y={g + 62}>從底線打完抽球或 drop 往前走</text>
+    <text class="lab dark" x="0" y={g + 88}>對手每次擊球前一刻都 split</text>
+    <text class="lab dark" x="0" y={g + 114}>站穩後看球，再決定 reset 或攻擊</text>
+  </svg>
+</Figure>
+
+<style>
+  .spp-floor { stroke: var(--court); stroke-width: 6; }
+  .spp-k { fill: var(--kitchen); }
+  .spp-net { stroke: var(--ink); stroke-width: 4; }
+  .spp-tick { stroke: var(--ink); stroke-width: 2; }
+  .spp-move { fill: none; stroke: var(--ball); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+  .spp-feet { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+  .spp-num { fill: var(--marker-dark); stroke: var(--marker-light); stroke-width: 3; }
+  .spp-n { fill: var(--marker-light); font: 15px var(--display); }
+</style>

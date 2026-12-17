@@ -14,22 +14,32 @@
 
 ## 素材
 
-- 教練影片：站主電腦 `pickleball-knowledge-extractor/output/footwork-coach-system/COACH-SYSTEM.md`（建置中）。
-- 規則：預計不用（非截擊區腳的規定連到規則文章）。
+- 教練影片：站主電腦 `pickleball-knowledge-extractor/output/footwork-coach-system/COACH-SYSTEM.md`（2026-12-17）。7 頻道 13 支影片；候選 490 條：verified 450、reference 20、needs_review 20（全是規則類：踩進非截擊區、reestablish、foot fault）、rejected 0。引文機檢 490／490、450／450，COACH-SYSTEM 修後 490／490；審稿 major 1、minor 39 已修。
+  - PuvDRzNgAB8 與 XwdGyPvnXDs（Coach Jess）、qWIe1Bqlav8（Pickleball Kitchen，字幕寫 Baird，文中寫「Pickleball Kitchen 的教練」）、yt67-DARVDQ（Better Pickleball，CJ）、dTRm7iZGeeI（Better Pickleball 客座 Ty Woody）、INT_kPOHydk 與 JDejPKdC7tU（PrimeTime，Jordan Briones）、nRIyWSlqen0（PrimeTime，只報 Jordan，不寫姓）、ETVBfMjIcIY 與 TZ_dgvIhIkI（Tony Roig 頻道，字幕沒報名字，兩支分開）、pWot9yKUUvs 與 YgjAtiibgeY（Sarah Ansboury 頻道，字幕沒報名字，兩支分開）、LvwZxL-lQ6Q（Briones 學院，沒報名字）。ThatPickleballGuy 找不到步法教學片，沒收。
+- 規則：沒有用；非截擊區規定連到規則文章。
 
 ## 來源表
 
 | 數字或說法（照文章原樣） | 一手來源（網址、規則條號、影片＋時間點） | 查證年月 |
 |---|---|---|
-|  |  |  |
+| 45 度 | dTRm7iZGeeI 02:17 附近（Ty Woody，往前、斜 45 度或側邊） | 2026-12 |
+| 50 歲以上 | TZ_dgvIhIkI 06:20（Tony Roig 頻道 2026 片講者） | 2026-12 |
+| 七個頻道、13 支影片 | 站主電腦 footwork-coach-system/STATS.md，https://www.youtube.com/watch?v=PuvDRzNgAB8 等 | 2026-12 |
 
 ## 刻意不寫
 
-- （素材整理後補）
+- needs_review 20 條（交叉步踩進非截擊區、踏進非截擊區救短球、reestablish、foot fault）：規則類，不用教練說法；短 dink「一步到位」只當步數與效率寫，規則連到 non-volley-zone。
+- reference 20 條：CJ 唸出的社群成員 Scott 留言、只靠畫面或手勢的動作、學員自述。
+- Sarah Ansboury 頻道 2024 片「my 10 ft of the Court」：單一示範數字，不寫。
+- Sarah Ansboury 頻道 2016 片「digging 時憋氣」：字幕原字意思不明，不寫。
+- Coach Jess 示範的「70%」加速：練習細節，不寫。
+- ThatPickleballGuy Daily 的 ZIroNKHkwrA：步法只約一分鐘，沒收。
 
 ## 大綱
 
-- （COACH-SYSTEM 完成後補）
+- 標題：匹克球步法與準備姿勢：怎麼站、split step、怎麼移動
+- H2：準備姿勢（TwoCards＋站寬表＋影片；H3 球拍位置表＋影片）／split step 怎麼做（跳不跳表＋影片）／時機（PickCards＋影片）／從底線推進（SplitPath 新圖＋影片）／網前左右移動（說法不同表＋影片；H3 後撤步 StepCards＋影片；H3 回位＋影片）／被挑與重球（開門轉身 StepCards＋影片）／常見錯誤（表＋影片）／怎麼練（StepCards＋影片）／常見問題
+- 往內連：pickleball-reset、pickleball-lob、pickleball-for-seniors 延伸閱讀
 
 ## 查證
 
