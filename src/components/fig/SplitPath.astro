@@ -9,8 +9,8 @@ const splits = [
   { x: 160, n: '3' },
 ];
 ---
-<Figure caption="側面示意圖，位置只是示意。Coach Jess 穿過過渡區時一邊走一邊唸「Split. Up. Split. Up. Split. In.」：球在空中時往前走（她在紅燈綠燈練習裡叫綠燈）；對手要擊球前一刻做 split step（分腿墊步，紅燈），聽到擊球聲時剛好落地站穩，看完來球再往前。她說不要趕，目標是平衡地走到網前。">
-  <svg class="gear-fig spp" viewBox="0 0 360 280" role="img" aria-label="從底線往網前推進：球在空中時往前走，對手要擊球前一刻 split step 站穩，分三段走到非截擊區線">
+<Figure caption="側面示意圖，從底線（右）走到網前（左），位置只是示意。整理 Coach Jess 穿過過渡區的說法：她一邊走一邊唸「Split. Up. Split. Up. Split. In.」，球在空中時往前走，對手要擊球前一刻做 split step（分腿墊步）停下站穩，看清來球再走下一段。她說不要趕，目標是平衡地走到網前。">
+  <svg class="gear-fig spp" viewBox="0 0 360 280" role="img" aria-label="從底線往網前推進的側面示意圖：黃色箭頭是球在空中時往前走的路段，標 1、2、3 的小人是對手要擊球時停下來 split step 站穩的位置，走、停、走、停，分三段走到非截擊區線">
     <rect x={net} y={g - 6} width={nvz - net} height="6" class="spp-k" />
     <line x1="0" y1={g} x2="356" y2={g} class="spp-floor" />
     <line x1={net} y1={g} x2={net} y2={g - 40} class="spp-net" />
@@ -29,11 +29,11 @@ const splits = [
     ))}
     <path d={`M${splits[2].x - 8} ${g - 64} L${nvz + 4} ${g - 64}`} class="spp-move" />
     <path d={`M${nvz + 12} ${g - 70} L${nvz + 4} ${g - 64} L${nvz + 12} ${g - 58}`} class="spp-move" />
-    <text class="lab dark big" x="180" y="30" text-anchor="middle">箭頭：球在空中，往前走</text>
-    <text class="lab dark big" x="180" y="56" text-anchor="middle">圓圈：對手要擊球，split 站穩</text>
-    <text class="lab dark" x="0" y={g + 62}>從底線打完抽球或 drop 往前走</text>
-    <text class="lab dark" x="0" y={g + 88}>對手每次擊球前一刻都 split</text>
-    <text class="lab dark" x="0" y={g + 114}>站穩後看球，再決定 reset 或攻擊</text>
+    <text class="lab dark big" x="180" y="30" text-anchor="middle">黃箭頭：球在空中，往前走</text>
+    <text class="lab dark big" x="180" y="56" text-anchor="middle">小人①②③：對手要擊球，停下站穩</text>
+    <text class="lab dark" x="0" y={g + 62}>走：球在空中時，往網前走</text>
+    <text class="lab dark" x="0" y={g + 88}>停：對手擊球前一刻 split step 站穩</text>
+    <text class="lab dark" x="0" y={g + 114}>看：看清來球，再往前或 reset</text>
   </svg>
 </Figure>
 
