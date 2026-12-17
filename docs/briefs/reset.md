@@ -2,7 +2,7 @@
 
 - slug：pickleball-reset
 - 分類：technique
-- 狀態：寫作中
+- 狀態：查證完成，待站主看預覽
 
 ## 讀者與需求
 
@@ -50,7 +50,9 @@
 
 ## 查證
 
-- 
+- 2026-12-17 對抗式查證（站主電腦 RC，新 subagent 對 14 支逐字稿與 verified.md；結果在 reset-coach-system/article-verify.md）：查 84 條、通過 70；error 4、minor 11。數字、公制換算、講者標示全部通過。
+- error：VideoEmbed 只有 7 個 → 補 eYyAz3SpwEM 12:17（Jordan：不是每次被攻擊都該反擊）；Nicole「不是常態」是萃取員對換握拍的歸納，原話 "it could and does happen" → 改「確實會發生」並補「對手攻擊失誤」前提（主控對照 COACH-SYSTEM FW-09）；Tony Roig「先引拍再揮」沒說會讓球太深（COACH-SYSTEM CX-31 原因是「教練沒講」）→ 另開「動作太大」一列；ThatPickleballGuy 網高以上那句漏了 maybe、加了「才」（PR-47）→ 補「大概」。
+- minor 全修：takeaway 三件事改歸 Briones 學院教練；拍面粗體標 Nicole；身體段「很一致」改「各有提醒」；1.8 到 2.4 公尺補「大概」與實戰不會那麼後面；Barrett 補 4.0 以上；「球低就 reset」補「通常」「考慮」；Nicole 平擊實驗補上旋前提；錯誤表 CJ 移出 pop up、Jordan 揮太快移到球太深；FAQ Barrett 四級寫完整、反手那題分開兩位教練；ResetFace 列說明改「幾乎都會掛網」「球被打高」。
 
 ## 追蹤
 
