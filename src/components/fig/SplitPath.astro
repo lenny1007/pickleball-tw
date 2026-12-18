@@ -4,10 +4,11 @@
 import Figure from './Figure.astro';
 const stops = [340, 256, 172];
 const walks = [448, 428, 408, 388, 368, 308, 288, 224, 204];
+const flights = [408, 298, 214];
 const foot = (x: number, y: number, r: number) => `translate(${x} ${y}) rotate(${r})`;
 ---
-<Figure caption="俯視示意圖，網在上方，位置和步數只是示意。Coach Jess 穿過過渡區時一邊走一邊唸「Split. Up. Split. Up. Split. In.」：球在空中時往前走，對手要擊球前一刻做 split step 站穩，聽到擊球聲時剛好落地，看完來球再往前。她說不要趕，目標是平衡地走到網前。">
-  <svg class="gear-fig spp" viewBox="0 0 400 530" role="img" aria-label="俯視圖：從底線外往網前推進。白色腳印是球在空中時往前走，黃色腳印加圓圈是對手要擊球前一刻停下來 split step。走、停重複三次，最後停在非截擊區線後面">
+<Figure caption="俯視示意圖，網在上方，位置和步數只是示意。整理 Coach Jess「Split. Up. Split. Up. Split. In.」的說法：球在空中時往前走，對手要擊球前一刻 split step 站穩，一段一段走到網前。">
+  <svg class="gear-fig spp" viewBox="0 0 400 530" role="img" aria-label="俯視圖：從底線外往網前推進。旁邊畫著球飛過空中的弧線時，白色腳印一前一後往前走；旁邊畫著對手球拍擊球時，黃色腳印左右並排停下來 split step。走、停重複三次，最後停在非截擊區線後面">
     <rect x="40" y="10" width="320" height="60" class="spp-kitchen" />
     <rect x="40" y="400" width="320" height="64" class="spp-apron" />
     <rect x="40" y="70" width="320" height="330" class="spp-court" />
@@ -15,7 +16,6 @@ const foot = (x: number, y: number, r: number) => `translate(${x} ${y}) rotate($
     <line x1="40" y1="154" x2="360" y2="154" class="spp-line" />
     <rect x="40" y="70" width="320" height="330" class="spp-edge" />
     <line x1="28" y1="70" x2="372" y2="70" class="spp-net" />
-    <text class="lab big spp-t" x="200" y="47" text-anchor="middle">對手每擊球一次，你就停一次</text>
     <text class="lab spp-t" x="352" y="146" text-anchor="end">非截擊區線</text>
     <text class="lab spp-t" x="352" y="394" text-anchor="end">底線</text>
 
@@ -30,15 +30,39 @@ const foot = (x: number, y: number, r: number) => `translate(${x} ${y}) rotate($
       </g>
     ))}
 
-    <text class="lab spp-t" x="166" y="434">走：球飛過去</text>
-    <text class="lab big spp-t spp-y" x="166" y="347">停：split step</text>
-    <text class="lab spp-t" x="166" y="304">走：球在空中</text>
-    <text class="lab big spp-t spp-y" x="166" y="263">停：split step</text>
-    <text class="lab spp-t" x="166" y="220">走：再往前</text>
-    <text class="lab big spp-t spp-y" x="166" y="179">停：到線前站好</text>
+    {flights.map((y) => (
+      <g transform={`translate(196 ${y})`}>
+        <path d="M-22 10 Q0 -18 20 4" class="spp-arc" />
+        <circle cx="20" cy="4" r="5" class="spp-ball" />
+      </g>
+    ))}
+    {stops.map((y) => (
+      <g transform={`translate(192 ${y + 6})`}>
+        <g transform="rotate(-30)">
+          <rect x="-8" y="-20" width="16" height="21" rx="7" class="spp-pad" />
+          <rect x="-2.5" y="1" width="5" height="11" rx="2.5" class="spp-pad" />
+        </g>
+        <circle cx="-17" cy="-19" r="5" class="spp-ball" />
+        <path d="M-27 -19 h-6 M-17 -29 v-6 M-24 -26 l-4 -4" class="spp-pop" />
+      </g>
+    ))}
 
-    <text class="lab dark" x="24" y="494">白腳印：球在空中時往前走</text>
-    <text class="lab dark" x="24" y="520">黃腳印：對手擊球前一刻停下 split</text>
+    <g transform="translate(46 488)">
+      <path d="M-14 6 Q0 -12 14 3" class="spp-arc spp-dk" />
+      <circle cx="14" cy="3" r="4" class="spp-ball" />
+    </g>
+    <ellipse transform={foot(78, 494, -8)} rx="4" ry="7" class="spp-walk spp-walk-dk" />
+    <ellipse transform={foot(90, 484, 8)} rx="4" ry="7" class="spp-walk spp-walk-dk" />
+    <text class="lab dark" x="108" y="496">走</text>
+
+    <g transform="translate(232 494) rotate(-30)">
+      <rect x="-6" y="-15" width="12" height="16" rx="5" class="spp-pad spp-pad-dk" />
+      <rect x="-2" y="1" width="4" height="8" rx="2" class="spp-pad spp-pad-dk" />
+    </g>
+    <circle cx="219" cy="481" r="4" class="spp-ball" />
+    <ellipse transform={foot(258, 490, -12)} rx="4" ry="7" class="spp-stop" />
+    <ellipse transform={foot(272, 490, 12)} rx="4" ry="7" class="spp-stop" />
+    <text class="lab dark" x="290" y="496">停</text>
   </svg>
 </Figure>
 
@@ -51,6 +75,13 @@ const foot = (x: number, y: number, r: number) => `translate(${x} ${y}) rotate($
   .spp-net { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
   .spp-walk { fill: var(--marker-light); opacity: .9; }
   .spp-stop { fill: var(--ball); }
+  .spp-arc { fill: none; stroke: var(--marker-light); stroke-width: 2; stroke-dasharray: 3 4; stroke-linecap: round; }
+  .spp-ball { fill: var(--ball); }
+  .spp-pad { fill: var(--marker-light); }
+  .spp-pad-dk { fill: var(--ink); }
+  .spp-pop { stroke: var(--ball); stroke-width: 2.5; stroke-linecap: round; }
+  .gear-fig .spp-arc.spp-dk { stroke: var(--ink); }
+  .gear-fig .spp-walk.spp-walk-dk { fill: none; stroke: var(--ink); stroke-width: 1.8; opacity: 1; }
   .spp-ring { fill: none; stroke: var(--ball); stroke-width: 3; stroke-dasharray: 4 5; }
   .gear-fig .spp-t { fill: var(--on-court); stroke: var(--court); stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; }
 </style>
