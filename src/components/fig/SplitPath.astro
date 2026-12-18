@@ -7,7 +7,7 @@ const walks = [448, 428, 408, 388, 368, 308, 288, 224, 204];
 const foot = (x: number, y: number, r: number) => `translate(${x} ${y}) rotate(${r})`;
 ---
 <Figure caption="俯視示意圖，網在上方，位置和步數只是示意。Coach Jess 穿過過渡區時一邊走一邊唸「Split. Up. Split. Up. Split. In.」：球在空中時往前走，對手要擊球前一刻做 split step 站穩，聽到擊球聲時剛好落地，看完來球再往前。她說不要趕，目標是平衡地走到網前。">
-  <svg class="gear-fig spp" viewBox="0 0 400 530" role="img" aria-label="俯視圖：從底線外往網前推進。白色腳印是球在空中時往前走，黃色腳印加圓圈是對手要擊球前一刻停下來 split step。走、停重複三次，最後停在非截擊區線後面">
+  <svg class="gear-fig spp" viewBox="0 0 400 548" role="img" aria-label="俯視圖：從底線外往網前推進。白色腳印旁邊畫著球在空中，表示往前走；黃色腳印加圓圈旁邊畫著球拍擊球，表示對手擊球前一刻停下來 split step。走、停重複三次，最後停在非截擊區線後面">
     <rect x="40" y="10" width="320" height="60" class="spp-kitchen" />
     <rect x="40" y="400" width="320" height="64" class="spp-apron" />
     <rect x="40" y="70" width="320" height="330" class="spp-court" />
@@ -15,8 +15,8 @@ const foot = (x: number, y: number, r: number) => `translate(${x} ${y}) rotate($
     <line x1="40" y1="154" x2="360" y2="154" class="spp-line" />
     <rect x="40" y="70" width="320" height="330" class="spp-edge" />
     <line x1="28" y1="70" x2="372" y2="70" class="spp-net" />
-    <text class="lab big spp-t" x="200" y="47" text-anchor="middle">對手每擊球一次，你就停一次</text>
-    <text class="lab spp-t" x="352" y="146" text-anchor="end">非截擊區線</text>
+    <text class="lab spp-t" x="352" y="54" text-anchor="end">網</text>
+    <text class="lab spp-t" x="352" y="138" text-anchor="end">非截擊區線</text>
     <text class="lab spp-t" x="352" y="394" text-anchor="end">底線</text>
 
     {walks.map((y, i) => (
@@ -30,15 +30,43 @@ const foot = (x: number, y: number, r: number) => `translate(${x} ${y}) rotate($
       </g>
     ))}
 
-    <text class="lab spp-t" x="166" y="434">走：球飛過去</text>
-    <text class="lab big spp-t spp-y" x="166" y="347">停：split step</text>
-    <text class="lab spp-t" x="166" y="304">走：球在空中</text>
-    <text class="lab big spp-t spp-y" x="166" y="263">停：split step</text>
-    <text class="lab spp-t" x="166" y="220">走：再往前</text>
-    <text class="lab big spp-t spp-y" x="166" y="179">停：到線前站好</text>
+    {stops.map((y) => (
+      <g transform={`translate(250 ${y})`}>
+        <g transform="rotate(-30)">
+          <rect x="-9" y="-24" width="18" height="24" rx="8" class="spp-paddle" />
+          <rect x="-3" y="0" width="6" height="13" rx="2" class="spp-paddle" />
+        </g>
+        <circle cx="20" cy="-16" r="6" class="spp-ball" />
+        <path d="M30 -26 l6 -6 M33 -14 l8 0 M30 -4 l6 6" class="spp-burst" />
+      </g>
+    ))}
+    {[412, 298, 214].map((y) => (
+      <g transform={`translate(250 ${y})`}>
+        <path d="M-26 10 Q0 -22 26 10" class="spp-arc" />
+        <circle cx="4" cy="-7" r="6" class="spp-ball" />
+      </g>
+    ))}
+    <line x1="208" y1="164" x2="208" y2="440" class="spp-sep" />
 
-    <text class="lab dark" x="24" y="494">白腳印：球在空中時往前走</text>
-    <text class="lab dark" x="24" y="520">黃腳印：對手擊球前一刻停下 split</text>
+    <g transform="translate(40 492)">
+      <ellipse transform="translate(10 0) rotate(-8)" rx="5" ry="9" class="spp-walk-k" />
+      <ellipse transform="translate(24 -8) rotate(8)" rx="5" ry="9" class="spp-walk-k" />
+      <text class="lab dark" x="40" y="6">走＝</text>
+      <path d="M86 6 Q104 -16 122 6" class="spp-arc-k" />
+      <circle cx="106" cy="-5" r="5" class="spp-ball" />
+      <text class="lab dark" x="132" y="6">球在空中</text>
+    </g>
+    <g transform="translate(40 524)">
+      <ellipse transform="translate(8 -4) rotate(-12)" rx="5" ry="9" class="spp-stop" />
+      <ellipse transform="translate(26 -4) rotate(12)" rx="5" ry="9" class="spp-stop" />
+      <text class="lab dark" x="40" y="6">停＝</text>
+      <g transform="translate(98 2) rotate(-30)">
+        <rect x="-7" y="-18" width="14" height="18" rx="6" class="spp-paddle-k" />
+        <rect x="-2" y="0" width="4" height="9" rx="1.5" class="spp-paddle-k" />
+      </g>
+      <circle cx="114" cy="-10" r="5" class="spp-ball" />
+      <text class="lab dark" x="132" y="6">對手擊球</text>
+    </g>
   </svg>
 </Figure>
 
@@ -49,6 +77,14 @@ const foot = (x: number, y: number, r: number) => `translate(${x} ${y}) rotate($
   .spp-line { stroke: var(--line); stroke-width: 2; }
   .spp-edge { fill: none; stroke: var(--line); stroke-width: 2.5; }
   .spp-net { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+  .spp-paddle { fill: var(--marker-light); }
+  .spp-paddle-k { fill: var(--ink); }
+  .spp-ball { fill: var(--ball); stroke: var(--marker-dark); stroke-width: 1; }
+  .spp-burst { stroke: var(--ball); stroke-width: 3; stroke-linecap: round; }
+  .spp-arc { fill: none; stroke: var(--marker-light); stroke-width: 2.5; stroke-dasharray: 3 5; stroke-linecap: round; }
+  .spp-arc-k { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 3 5; stroke-linecap: round; }
+  .spp-walk-k { fill: var(--muted); }
+  .spp-sep { stroke: var(--line); stroke-width: 1; opacity: .35; stroke-dasharray: 2 6; }
   .spp-walk { fill: var(--marker-light); opacity: .9; }
   .spp-stop { fill: var(--ball); }
   .spp-ring { fill: none; stroke: var(--ball); stroke-width: 3; stroke-dasharray: 4 5; }
