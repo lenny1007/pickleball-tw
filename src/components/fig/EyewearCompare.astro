@@ -1,0 +1,71 @@
+---
+// 四種戴在臉上的東西，對打匹克球擋不擋得住：運動護目鏡（可以）、一般眼鏡與太陽眼鏡（總比沒戴好，但不夠）、只有框沒鏡片（擋不住）。
+// 整理自美國眼科醫學會網站、Prevent Blindness 運動護目鏡建議表、Mass General Brigham 眼科醫師的說法。圖示只是示意。
+import Figure from './Figure.astro';
+const cards = [
+  { x: 12, y: 12, kind: 'goggle', mark: 'ok', t: '運動護目鏡', s: '包到側面、耐撞' },
+  { x: 204, y: 12, kind: 'glasses', mark: 'warn', t: '一般眼鏡', s: '鏡片可能破' },
+  { x: 12, y: 196, kind: 'sun', mark: 'warn', t: '太陽眼鏡', s: '跟一般眼鏡一樣' },
+  { x: 204, y: 196, kind: 'empty', mark: 'fault', t: '只有框', s: '球直接穿過' },
+];
+---
+<Figure caption="示意圖。眼科醫師建議戴運動護目鏡；一般眼鏡、太陽眼鏡總比沒戴好，但美國防盲組織 Prevent Blindness 說它們不算足夠的運動防護；只有框、沒有鏡片的款式擋不住球。">
+  <svg class="gear-fig ewc" viewBox="0 0 396 380" role="img" aria-label="四種眼鏡對照：運動護目鏡包到側面、耐撞，可以；一般眼鏡鏡片可能破，不夠；太陽眼鏡跟一般眼鏡一樣，不夠；只有框沒鏡片，球直接穿過，擋不住">
+    {cards.map((c) => (
+      <g transform={`translate(${c.x} ${c.y})`}>
+        <rect width="180" height="172" rx="14" class="ewc-card" />
+        <g transform="translate(90 64)">
+          {c.kind === 'goggle' && (
+            <g>
+              <path d="M-66 -6 Q-66 -26 -40 -26 L40 -26 Q66 -26 66 -6 L66 10 Q66 26 44 26 L14 26 Q0 14 -14 26 L-44 26 Q-66 26 -66 10 Z" class="ewc-lens" />
+              <path d="M-66 -6 Q-66 -26 -40 -26 L40 -26 Q66 -26 66 -6 L66 10 Q66 26 44 26 L14 26 Q0 14 -14 26 L-44 26 Q-66 26 -66 10 Z" class="ewc-frame" />
+              <path d="M-66 0 L-80 0 M66 0 L80 0" class="ewc-strap" />
+              <path d="M-48 -16 L-32 -16" class="ewc-shine" />
+            </g>
+          )}
+          {(c.kind === 'glasses' || c.kind === 'sun' || c.kind === 'empty') && (
+            <g>
+              <circle cx="-30" cy="0" r="24" class:list={[c.kind === 'sun' ? 'ewc-dark' : c.kind === 'glasses' ? 'ewc-lens' : 'ewc-none']} />
+              <circle cx="30" cy="0" r="24" class:list={[c.kind === 'sun' ? 'ewc-dark' : c.kind === 'glasses' ? 'ewc-lens' : 'ewc-none']} />
+              <circle cx="-30" cy="0" r="24" class="ewc-frame" />
+              <circle cx="30" cy="0" r="24" class="ewc-frame" />
+              <path d="M-6 -4 Q0 -10 6 -4 M-54 -4 L-72 -10 M54 -4 L72 -10" class="ewc-frame" />
+            </g>
+          )}
+          {c.kind === 'glasses' && <path d="M22 -14 L30 -2 L24 6 L36 14" class="ewc-crack" />}
+          {c.kind === 'empty' && (
+            <g>
+              <path d="M58 -30 L44 -18 M64 -18 L50 -10" class="ewc-motion" />
+              <circle cx="30" cy="0" r="11" class="ball-dot" />
+            </g>
+          )}
+        </g>
+        <g transform="translate(150 28)" class:list={['ewc-mk', c.mark]}>
+          <circle r="15" />
+          {c.mark === 'ok' && <path d="M-7 0 L-2 6 L8 -6" />}
+          {c.mark === 'warn' && <path d="M0 -8 L0 2 M0 7 L0 8" />}
+          {c.mark === 'fault' && <path d="M-6 -6 L6 6 M6 -6 L-6 6" />}
+        </g>
+        <text class="lab big dark" x="90" y="132" text-anchor="middle">{c.t}</text>
+        <text class="lab" x="90" y="156" text-anchor="middle">{c.s}</text>
+      </g>
+    ))}
+  </svg>
+</Figure>
+
+<style>
+  .ewc-card { fill: var(--paper); stroke: var(--rule); }
+  .ewc-lens { fill: var(--kitchen); opacity: .35; }
+  .ewc-dark { fill: var(--ink); opacity: .8; }
+  .ewc-none { fill: none; }
+  .ewc-frame { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+  .ewc-strap { stroke: var(--muted); stroke-width: 6; stroke-linecap: round; }
+  .ewc-shine { stroke: var(--card); stroke-width: 4; stroke-linecap: round; }
+  .ewc-crack { fill: none; stroke: var(--fault); stroke-width: 3; stroke-linejoin: round; }
+  .ewc-motion { stroke: var(--muted); stroke-width: 3; stroke-linecap: round; }
+  .ewc-mk circle { stroke: none; }
+  .ewc-mk path { fill: none; stroke: var(--card); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+  .ewc-mk.ok circle { fill: var(--ok); }
+  .ewc-mk.warn circle { fill: var(--muted); }
+  .ewc-mk.fault circle { fill: var(--fault); }
+</style>

@@ -1,0 +1,38 @@
+---
+// 挑運動護目鏡看三件事：標示 ASTM F3164、聚碳酸酯（PC）鏡片、正面和側面都包住且戴得穩。
+// 整理自 ASTM F3164-24 範圍說明、美國眼科醫學會網站、NPR 報導的醫師建議、Houston Methodist 眼科醫師的說法。圖示只是示意。
+import Figure from './Figure.astro';
+---
+<Figure caption="示意圖。ASTM F3164 是美國材料試驗協會的球拍運動護目鏡標準，2024 年的版本加入匹克球。標準本身說聚碳酸酯是最耐撞的鏡片材質。眼科醫師也建議選正面和側面都包住、戴上不會滑掉的款式。">
+  <svg class="gear-fig ggc" viewBox="0 0 400 330" role="img" aria-label="挑護目鏡看三件事：第一，標示符合 ASTM F3164；第二，鏡片是聚碳酸酯（PC）；第三，正面和側面都包住，戴上不會滑">
+    <g transform="translate(200 92)">
+      <path d="M-120 -10 Q-120 -46 -74 -46 L74 -46 Q120 -46 120 -10 L120 16 Q120 46 80 46 L26 46 Q0 24 -26 46 L-80 46 Q-120 46 -120 16 Z" class="ggc-lens" />
+      <path d="M-120 -10 Q-120 -46 -74 -46 L74 -46 Q120 -46 120 -10 L120 16 Q120 46 80 46 L26 46 Q0 24 -26 46 L-80 46 Q-120 46 -120 16 Z" class="ggc-frame" />
+      <path d="M-120 0 L-150 6 M120 0 L150 6" class="ggc-strap" />
+      <path d="M-90 -30 L-60 -30 M-94 -18 L-80 -18" class="ggc-shine" />
+      <rect x="84" y="-40" width="30" height="12" rx="3" class="ggc-tag" />
+    </g>
+    <g class="ggc-pin" transform="translate(299 58)"><circle r="14" /><text y="5" text-anchor="middle">1</text></g>
+    <g class="ggc-pin" transform="translate(150 92)"><circle r="14" /><text y="5" text-anchor="middle">2</text></g>
+    <g class="ggc-pin" transform="translate(80 128)"><circle r="14" /><text y="5" text-anchor="middle">3</text></g>
+
+    <g transform="translate(20 186)">
+      <g class="ggc-pin" transform="translate(14 0)"><circle r="14" /><text y="5" text-anchor="middle">1</text></g>
+      <text class="lab big dark" x="40" y="7">標示 ASTM F3164</text>
+      <g class="ggc-pin" transform="translate(14 50)"><circle r="14" /><text y="5" text-anchor="middle">2</text></g>
+      <text class="lab big dark" x="40" y="57">PC 鏡片（聚碳酸酯）</text>
+      <g class="ggc-pin" transform="translate(14 100)"><circle r="14" /><text y="5" text-anchor="middle">3</text></g>
+      <text class="lab big dark" x="40" y="107">包到側面、戴緊不滑</text>
+    </g>
+  </svg>
+</Figure>
+
+<style>
+  .ggc-lens { fill: var(--kitchen); opacity: .35; }
+  .ggc-frame { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
+  .ggc-strap { stroke: var(--muted); stroke-width: 9; stroke-linecap: round; }
+  .ggc-shine { stroke: var(--card); stroke-width: 5; stroke-linecap: round; }
+  .ggc-tag { fill: var(--ball); stroke: var(--ink); stroke-width: 2; }
+  .ggc-pin circle { fill: var(--marker-dark); stroke: var(--ball); stroke-width: 3; }
+  .ggc-pin text { fill: var(--marker-light); font: 15px var(--display); }
+</style>
