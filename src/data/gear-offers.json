@@ -1,16 +1,6 @@
 {
   "paddle-recommendations": [
     {
-      "id": "joola-hyperion-vision",
-      "name": "JOOLA Hyperion Vision 16mm",
-      "thickness": 16,
-      "note": "下單前先選顏色。",
-      "seller": "力揚體育",
-      "price": 2700,
-      "checkedAt": "2026-12-23",
-      "url": "https://s.shopee.tw/A00IpRMdLm"
-    },
-    {
       "id": "head-gravity-team-ex",
       "name": "HEAD Gravity Team EX 2025",
       "thickness": 17,
