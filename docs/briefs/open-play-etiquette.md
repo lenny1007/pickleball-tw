@@ -84,6 +84,11 @@
 
 ## 查證
 
+- 2026-12-23 改成 2027 年版（2027-01-01 生效）。規則書：https://usapickleball.org/wp-content/uploads/usa-pickleball-official-rulebook-2027.pdf ；官方修訂指南：https://usapickleball.org/docs/rules/USAP-Rulebook-Change-Document.pdf 。改的地方和條號：
+  - 喊對手失誤的期限改成開始報下一分之前：9.B.3.a。
+  - 喊干擾要在這一球結束前：9.C。
+  - 每球得分制寫成可以選用的計分方式：14.A。
+  - 2026-12-23 獨立查證（沒參與改寫的 subagent，9 篇合計約 120 條對 2027 年版原文）：error 0、minor 8、舊句子不一致 5，跟這篇有關的都改了。
 - 2026-11-27 站主看預覽問「影片說的跟台灣一樣嗎」：影片與排拍、挑戰場等來源都是美國的。依站主說明補上台灣多半由主揪安排，四種輪流方式改標「國外常見」。
 
 - 2026-11-27 獨立查證（subagent，WebFetch 對照規則書、運動家精神指南、休閒推廣指南、Selkirk 5 篇、PPA、PlayPickleball、前金、NOWnews）：檢查約 88 句，通過約 75、error 2、minor 11。
