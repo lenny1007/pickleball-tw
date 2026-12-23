@@ -1,0 +1,40 @@
+---
+// 時間軸：拿到總會丙級教練證之後。依總會教練制度實施辦法第八點（115 年度乙級教練講習會公告轉述）：
+// 每年至少 6 小時增能、4 年至少 48 小時才能換新證，沒換證視同無效要重考；丙級滿 2 年可報總會乙級。
+import Figure from './Figure.astro';
+const x0 = 50, step = 110; // 每年 110 單位，0 到 4 年
+const X = (y: number) => x0 + y * step;
+---
+<Figure caption="示意圖，依總會的規定。每年至少 6 小時增能、4 年至少 48 小時，才能換新的教練證，沒換證就要重考；拿到總會丙級教練證滿 2 年，可以報名總會的乙級講習。協會的規定不一樣，要另外問。">
+  <svg class="gear-fig ctl" viewBox="0 0 560 300" role="img" aria-label="總會教練證時間軸：第 0 年拿到丙級教練證；滿 2 年可報乙級講習；每年至少增能 6 小時，4 年至少 48 小時，第 4 年換新證，沒換就要重考">
+    <line x1={X(0)} y1="150" x2={X(4)} y2="150" class="ctl-axis" />
+    {[0, 1, 2, 3, 4].map((y) => (
+      <g>
+        <circle cx={X(y)} cy="150" r="7" class="ctl-dot" />
+        <text class="lab" x={X(y)} y="182" text-anchor="middle">{y === 0 ? '拿到證' : `第 ${y} 年`}</text>
+      </g>
+    ))}
+    {[0, 1, 2, 3].map((y) => (
+      <g>
+        <rect x={X(y) + 14} y="200" width={step - 28} height="30" rx="8" class="ctl-cpd" />
+        <text class="ctl-cpd-t" x={X(y) + step / 2} y="222" text-anchor="middle">≥6 小時</text>
+      </g>
+    ))}
+    <text class="lab dark" x={X(2)} y="262" text-anchor="middle">4 年至少 48 小時增能</text>
+    <path d={`M${X(2)} 138 L${X(2)} 58`} class="ctl-arrow" />
+    <rect x={X(2) - 92} y="16" width="184" height="40" rx="20" class="ctl-pill" />
+    <text class="ctl-pill-t" x={X(2)} y="42" text-anchor="middle">滿 2 年可報乙級</text>
+    <path d={`M${X(4)} 138 L${X(4)} 104`} class="ctl-arrow" />
+    <text class="lab dark big" x={X(4) + 20} y="96" text-anchor="end">換新證，沒換要重考</text>
+  </svg>
+</Figure>
+
+<style>
+  .ctl-axis { stroke: var(--ink); stroke-width: 4; }
+  .ctl-dot { fill: var(--ink); }
+  .ctl-cpd { fill: var(--kitchen); }
+  .ctl-cpd-t { fill: var(--on-court); font: 18px var(--display); }
+  .ctl-arrow { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 4; }
+  .ctl-pill { fill: var(--court); }
+  .ctl-pill-t { fill: var(--on-court); font: 19px var(--display); }
+</style>
