@@ -1,0 +1,79 @@
+---
+// 球拍售價卡（分潤連結）。資料在 src/data/gear-offers.json，依文章分組，因為每篇的追蹤碼不同。
+// 用這個元件的文章要在第一張卡之前寫一句分潤揭露；同一頁不要連到其他購物網站，也不要寫出平台名稱（分潤條款）。
+// 查價日期只記在資料檔（checkedAt）和文末「資料來源」，不顯示在卡片上。
+import offers from '../data/gear-offers.json';
+
+interface Props {
+  article: keyof typeof offers;
+  id: string;
+}
+
+const { article, id } = Astro.props;
+const item = offers[article].find((offer) => offer.id === id);
+if (!item) throw new Error(`gear-offers.json 找不到 ${article}／${id}`);
+const price = `NT$${item.price.toLocaleString('en-US')}`;
+// 側面剖面：1 mm = 1.5 單位，三張卡同一個比例。
+const w = item.thickness * 1.5;
+---
+<div class="offer">
+  <svg class="offer-art" viewBox="0 0 96 112" aria-hidden="true">
+    <rect x="8" y="6" width="46" height="68" rx="12" class="face" />
+    <rect x="25" y="71" width="12" height="35" rx="4" class="grip" />
+    <rect x={78 - w / 2} y="6" width={w} height="68" rx="3" class="face" />
+    <rect x="73" y="74" width="10" height="32" rx="3" class="grip" />
+  </svg>
+  <div class="offer-body">
+    <strong class="offer-name">{item.name}</strong>
+    <span class="offer-price">{price}</span>
+    <span class="offer-meta">賣家：{item.seller}（非品牌官方店）。{item.note}</span>
+  </div>
+  <a
+    href={item.url}
+    target="_blank"
+    rel="sponsored nofollow noopener"
+    data-paddle-offer
+    data-keyword={item.name}
+    aria-label={`看價格和庫存：${item.name}（分潤連結，另開新分頁）`}
+  >看價格和庫存<small>分潤連結</small></a>
+</div>
+
+<script>
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>('[data-paddle-offer]');
+    const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+    if (!link || typeof gtag !== 'function') return;
+    gtag('event', 'shop_outbound_click', {
+      article_slug: location.pathname.replace(/^\/+|\/+$/g, ''),
+      keyword: link.dataset.keyword,
+      link_domain: link.hostname,
+    });
+  });
+</script>
+
+<style>
+  .offer {
+    display: grid; grid-template-columns: 84px 1fr auto; align-items: center; gap: 8px 18px;
+    margin: 1.2em 0 1.8em; padding: 14px 18px; border: 2px solid var(--rule); border-radius: 14px; background: var(--card);
+  }
+  .offer-art { width: 84px; height: auto; }
+  .face { fill: var(--court); }
+  .grip { fill: var(--muted); }
+  .offer-body { display: grid; gap: 2px; min-width: 0; }
+  .offer-name { line-height: 1.4; }
+  .offer-price { font: 1.6rem/1.3 var(--display); color: var(--ink); }
+  .offer-meta { font-size: .85rem; line-height: 1.6; color: var(--muted); }
+  .offer a {
+    display: grid; place-items: center; min-height: 44px; padding: 8px 18px; border-radius: 10px;
+    background: var(--court); color: var(--on-court); font-weight: 700; line-height: 1.35; text-decoration: none;
+  }
+  .offer a small { font-size: .75rem; font-weight: 400; }
+  .offer a:hover { filter: brightness(1.08); }
+  .offer a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  @media (max-width: 560px) {
+    .offer { grid-template-columns: 64px 1fr; padding: 14px; }
+    .offer-art { width: 64px; }
+    .offer a { grid-column: 1 / -1; }
+  }
+</style>

@@ -1,0 +1,24 @@
+{
+  "paddle-recommendations": [
+    {
+      "id": "head-gravity-team-ex",
+      "name": "HEAD Gravity Team EX 2025",
+      "thickness": 17,
+      "note": "",
+      "seller": "台灣匹克熊",
+      "price": 3600,
+      "checkedAt": "2026-12-23",
+      "url": "https://s.shopee.tw/AAJj1kM00p"
+    },
+    {
+      "id": "joola-hyperion-3s-dual",
+      "name": "JOOLA Hyperion 3S Dual 16mm",
+      "thickness": 16,
+      "note": "",
+      "seller": "力揚體育",
+      "price": 3960,
+      "checkedAt": "2026-12-23",
+      "url": "https://s.shopee.tw/9fNSQpNu1k"
+    }
+  ]
+}
