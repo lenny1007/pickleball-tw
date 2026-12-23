@@ -38,6 +38,12 @@
 
 ## 查證
 
+- 2026-12-23 改成 2027 年版（2027-01-01 生效）。規則書：https://usapickleball.org/wp-content/uploads/usa-pickleball-official-rulebook-2027.pdf ；官方修訂指南：https://usapickleball.org/docs/rules/USAP-Rulebook-Change-Document.pdf 。改的地方和條號：
+  - 超過 10 秒不再直接算失誤：6.D、22.B.10。
+  - 看不到放球要重發，限發球方擋住視線，自己隊友擋住不算：7.B.3.a。
+  - 原本寫「差不多一樣高不算」太鬆，改成規則書的要求（明顯不高過）：7.C.2、7.C.3；有疑問時裁判可以叫重發：20.E.2.g、20.E.2.h。
+  - 每球得分制寫成可以選用的計分方式：14.A。
+  - 2026-12-23 獨立查證（沒參與改寫的 subagent，9 篇合計約 120 條對 2027 年版原文）：error 0、minor 8、舊句子不一致 5，跟這篇有關的都改了。
 - 規則段對規則書原文；技巧段照 COACH_ARTICLE_WORKFLOW 第 10 步對字幕。
 - 實際對照條文：5.A.1、5.B.2、6.C.1、6.D、7.A–7.E（腳、放球、截擊式、落地、落點）、8.C、13.A/13.B.1、3.A.4.f、14.A.5（暫行每球得分制）、20.E.2.a。
 - 技巧段素材：bp-coach-system COACH-SYSTEM.md 的發球、接發球、發球方走位條目，影片 UUzz-toE2UE、6yi0f-_SEQE、NbSUPToY3-c、8TokFVkTWZA、lX-Rs4JzPz4、HAnIoA7K8bw。字幕從站主電腦複製到雲端給查證員用（沒有開 RC）。

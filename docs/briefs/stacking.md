@@ -60,6 +60,10 @@
 
 ## 查證
 
+- 2026-12-23 改成 2027 年版（2027-01-01 生效）。規則書：https://usapickleball.org/wp-content/uploads/usa-pickleball-official-rulebook-2027.pdf ；官方修訂指南：https://usapickleball.org/docs/rules/USAP-Rulebook-Change-Document.pdf 。改的地方和條號：
+  - 指出站錯位置的期限改成接發球打出去之前：5.C.1、5.C.1.d。
+  - 不該接的人接球，期限改成開始報下一分之前：5.C.1.c。
+  - 2026-12-23 獨立查證（沒參與改寫的 subagent，9 篇合計約 120 條對 2027 年版原文）：error 0、minor 8、舊句子不一致 5，跟這篇有關的都改了。
 - 2026-12-04 站主電腦對抗式查證（新 subagent，沒參與萃取，直接對逐字稿與規則書；紀錄 `output/stacking-coach-system/article-verify.md`）：72 句，59 句通過；error 1、minor 9，全部照改：
   - error：常見問題「兩個都是右手」把 CJ、IQ2SS3bDa8E 的一般理由和 Tony（n1waFhWp-Lo）的被針對混成 CJ 一人，改成分開寫。
   - minor：自我檢查與 Tony Roig 頻道的「開始前先決定」不是同一套流程；「丟分」改「壓力很大」（ddGk2EcC4M4 07:47）；規則補「叫分時」站錯（5.C.1.a、5.C.2）與不該接的人接了打完也算失誤（5.C.1.c）、「待在自己這一側」（5.B.4）、識別限錦標賽（16.H、18.C）；影片卡改 02:27；參考影片補 vNiU0ju4KD8；takeaway 標 Tony Roig 頻道。

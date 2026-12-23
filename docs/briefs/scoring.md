@@ -45,6 +45,12 @@
 
 ## 查證
 
+- 2026-12-23 改成 2027 年版（2027-01-01 生效）。規則書：https://usapickleball.org/wp-content/uploads/usa-pickleball-official-rulebook-2027.pdf ；官方修訂指南：https://usapickleball.org/docs/rules/USAP-Rulebook-Change-Document.pdf 。改的地方和條號：
+  - 站錯位置只能在接發球打出去之前喊停：5.C.1、5.C.1.a、5.C.1.b、5.C.1.d。
+  - 不該接的人回球，期限改成開始報下一分之前：5.C.1.c。
+  - 沒報分就發球的處理（新增）：6.G、6.G.1–6.G.3。
+  - 每球得分制：14.A 標題拿掉 Provisional，第 1 節仍寫 provisionally approved as an option，文章寫成「可以選用的計分方式」。
+  - 2026-12-23 獨立查證（沒參與改寫的 subagent，9 篇合計約 120 條對 2027 年版原文）：error 0、minor 8、舊句子不一致 5，跟這篇有關的都改了。
 - 2026-11-15：派沒寫過這篇的 subagent，用 USA Pickleball 2026 規則書原文逐條對，檢查約 50 處。
 - error 1 個：換場地只適用於單局制和決勝局（21.B），原文寫成所有正式比賽。主控已親自對規則書原文確認，並修正。
 - minor 5 個，都已修正：
