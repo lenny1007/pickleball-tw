@@ -78,7 +78,6 @@
 | `MachineCompare` | 三台發球機橫條：裝球數、電池款重量、美國零售價（依比例） | pickleball-practice-equipment |
 | `GearPicker` | 一個人練球器材怎麼選：四個問題由上往下對到牆、回彈網、可攜式球網、發球機 | pickleball-practice-equipment |
 | `RefereeCourt` | 比賽裡誰判什麼：裁判在網柱旁判腳誤、短發球、非截擊區並報分，司線判負責的那條線 | pickleball-referee |
-| `CoachTimeline` | 總會教練證時間軸：每年增能、4 年換證、滿 2 年可報乙級 | pickleball-coach |
 | `RefereeTimeline` | 裁判證時間軸：效期 4 年、每年進修、第 2 年起可報乙級 | pickleball-referee |
 | `KidsAgeStages` | 年齡分期：0–6 Active Start、6–9 改良場地玩遊戲、約 8–12 標準場地（加拿大長期發展文件） | pickleball-for-kids |
 | `KidsCourt` | 給孩子的縮短場地：非截擊區線和底線中間貼膠帶 | pickleball-for-kids |
@@ -100,6 +99,7 @@
 | `GearStages` | 新手裝備分三次買：第一次去、確定會常打、打一陣子，加一格「先不用買」，每格一列物品膠囊 | pickleball-beginner-gear |
 | `StackDiagram` | 俯視我方半場：換位 `mode="serve"`（發球員靠中線發、隊友站旁邊，發完滑到另一邊）、`mode="return"`（隊友站邊線外，接發員回球後斜跑到另一邊） | pickleball-stacking |
 | `ArticleCover` | 每篇的封面，依 slug 關鍵字選畫面 | 全部 |
+| `CoachTimeline` | 總會教練證時間軸：每年增能、4 年換證、滿 2 年可報乙級 | pickleball-coach |
 
 畫新圖用的零件：
 
