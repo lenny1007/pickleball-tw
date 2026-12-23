@@ -100,6 +100,7 @@
 | `StackDiagram` | 俯視我方半場：換位 `mode="serve"`（發球員靠中線發、隊友站旁邊，發完滑到另一邊）、`mode="return"`（隊友站邊線外，接發員回球後斜跑到另一邊） | pickleball-stacking |
 | `ArticleCover` | 每篇的封面，依 slug 關鍵字選畫面 | 全部 |
 | `CoachTimeline` | 總會教練證時間軸：每年增能、4 年換證、滿 2 年可報乙級 | pickleball-coach |
+| `CallDeadlines` | 2027 年版各種情況最晚什麼時候喊：接發球前、球打完前、報下一分前 | pickleball-rules-2027 |
 
 畫新圖用的零件：
 

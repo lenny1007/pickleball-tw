@@ -1,0 +1,46 @@
+---
+// 2027 年版：每一種「喊」最晚到什麼時候。一條時間線四個時間點，下面四條長條是可以喊的區間。球從開始報分就算活球，所以干擾從報分起就能喊。
+// 依據：5.C.1、6.F.1、6.G（接發球打出去之前）；9.C（球死之前）；9.B.2、9.B.3.a、8.J、19.D.1（開始報下一分之前）。
+import Figure from './Figure.astro';
+const T = [
+  { x: 48, t: '報分' },
+  { x: 148, t: '發球' },
+  { x: 252, t: '接發球' },
+  { x: 364, t: '球打完' },
+  { x: 484, t: '報下一分' },
+];
+const rows = [
+  { a: 148, b: 252, t: '發錯人、站錯位置、報錯分、沒報分' },
+  { a: 48, b: 364, t: '喊干擾：別場的球滾進來' },
+  { a: 148, b: 484, t: '喊失誤：踩非截擊區、發球腳誤' },
+  { a: 364, b: 484, t: '問對手界內外、向裁判申訴' },
+];
+const Y = (i: number) => 118 + i * 76;
+---
+<Figure caption="示意圖：2027 年版規則裡，每一種情況最晚什麼時候要開口。發錯人、站錯位置、報錯分或沒報分，要在接發球打出去之前喊停；別場的球滾進來，要在這一球打完前喊；喊失誤、問對手界內還是界外、向裁判申訴，都要在開始報下一分之前；結束整場的那一球，申訴期限是簽記分表之前。">
+  <svg class="gear-fig cdl" viewBox="0 0 540 400" role="img" aria-label="2027 年版各種情況最晚什麼時候喊：發錯人、站錯位置、報錯分、沒報分在接發球打出去之前；喊干擾在球打完之前；喊失誤、問對手、申訴在開始報下一分之前">
+    {T.map((p) => <line x1={p.x} y1="60" x2={p.x} y2="384" class="cdl-guide" />)}
+    <line x1="48" y1="60" x2="484" y2="60" class="cdl-axis" />
+    {T.map((p) => (
+      <g>
+        <circle cx={p.x} cy="60" r="8" class="cdl-dot" />
+        <text class="lab dark big" x={p.x} y="34" text-anchor="middle">{p.t}</text>
+      </g>
+    ))}
+    {rows.map((r, i) => (
+      <g>
+        <text class="lab dark" x={r.a === 364 ? 484 : r.a + 8} y={Y(i)} text-anchor={r.a === 364 ? 'end' : 'start'}>{r.t}</text>
+        <rect x={r.a} y={Y(i) + 12} width={r.b - r.a} height="24" rx="6" class="cdl-bar" />
+        <circle cx={r.b} cy={Y(i) + 24} r="9" class="ball-dot" />
+      </g>
+    ))}
+  </svg>
+</Figure>
+
+<style>
+  .cdl-axis { stroke: var(--ink); stroke-width: 4; }
+  .cdl-dot { fill: var(--ink); }
+  .cdl-guide { stroke: var(--rule); stroke-width: 2; stroke-dasharray: 5 5; }
+  .cdl-bar { fill: var(--court); }
+  .cdl .lab.dark { paint-order: stroke; stroke: var(--card); stroke-width: 5px; stroke-linejoin: round; }
+</style>
